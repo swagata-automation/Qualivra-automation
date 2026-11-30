@@ -224,10 +224,35 @@ export default function LearningApp() {
 
 function LearningPath({ onStart, progress, completed }: { onStart: () => void; progress: number; completed: number[] }) {
   return <main className="path-screen">
-    <section className="language-architecture card">
-      <div><div className="eyebrow">AUTOMATION LANGUAGE LAB</div><h2>Learn one automation mindset, then apply it to multiple languages.</h2><p>Python is the first implementation. Java is designed as the next plug-in track, so the student can compare the same testing idea across languages instead of relearning the whole curriculum.</p></div>
-      <div className="language-cards"><div className="language-card selected"><span>🐍</span><strong>Python</strong><small>Active · beginner → advanced</small></div><div className="language-card future"><span>☕</span><strong>Java</strong><small>Coming next · same concepts, Java syntax</small></div><div className="language-card future"><span>＋</span><strong>Add language</strong><small>Architecture is ready for more tracks</small></div></div>
-    </section>
+   <section className="language-architecture card">
+  <div>
+    <div className="eyebrow">AUTOMATION LANGUAGE LAB</div>
+
+    <h2>
+      Learn one automation mindset, then apply it to multiple languages.
+    </h2>
+
+    <p>
+      Python is the first implementation. Java is designed as the next
+      plug-in track, so the student can compare the same testing idea across
+      languages instead of relearning the whole curriculum.
+    </p>
+  </div>
+
+  <div className="language-cards">
+    <div className="language-card selected">
+      <span>🐍</span>
+      <strong>Python</strong>
+      <small>Active · beginner → advanced</small>
+    </div>
+
+    <div className="language-card future">
+      <span>☕</span>
+      <strong>Java</strong>
+      <small>Coming next · same concepts, Java syntax</small>
+    </div>
+  </div>
+</section>
     <section className="path-hero card">
       <div className="hero-copy"><div className="eyebrow">YOUR QA AUTOMATION JOURNEY</div><h1>From zero coding knowledge to automation tester.</h1><p>We will not throw you into a giant codebase. First understand the idea, then use it on a testing problem, then learn how interviewers expect you to explain it.</p><button className="primary big-button" onClick={onStart}>{completed.length ? "Continue Python" : "Start Python for Testers"} →</button></div>
       <div className="journey-visual"><div className="journey-circle">{progress}%<small>complete</small></div><div className="journey-steps"><span>Manual testing</span><span className="active-step">Python</span><span>Web / API</span><span>Frameworks</span><span>CI/CD</span><span>Interviews</span></div></div>
