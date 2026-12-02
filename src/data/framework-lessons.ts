@@ -168,5 +168,1930 @@ export const frameworkLessons = [
     mistakes: ["Running every expensive test on every tiny change", "Ignoring failed CI checks", "Keeping secrets in Git", "Treating CI as only a place to run pytest"],
     remember: "Automation creates the most value when it gives fast, trustworthy feedback at the point where change happens.",
     next: "You now have the core framework path. The next stage is advanced QA architecture, debugging and interview simulation."
-  }
+  },
+{
+  "id": 509,
+  "title": "Project structure",
+  "subtitle": "Separate tests, pages, clients, data, config and utilities",
+  "duration": "20 min",
+  "emoji": "🗂️",
+  "analogy": "A framework is a factory: Project structure is one part of the production line. If responsibilities are mixed together, every change creates a ripple effect.",
+  "simple": "Project structure is a framework-engineering concern that helps automation stay maintainable as the suite and team grow.",
+  "whyTester": [
+    "Scale suites without multiplying maintenance cost",
+    "Make failures diagnosable",
+    "Support multiple environments and execution modes",
+    "Give senior interview answers based on engineering trade-offs"
+  ],
+  "visual": [
+    {
+      "label": "Concept",
+      "value": "Project",
+      "detail": "core idea"
+    },
+    {
+      "label": "Tester",
+      "value": "Validate",
+      "detail": "expected behavior"
+    },
+    {
+      "label": "Evidence",
+      "value": "Result",
+      "detail": "proof of outcome"
+    },
+    {
+      "label": "Interview",
+      "value": "Explain",
+      "detail": "reasoning + trade-offs"
+    }
+  ],
+  "code": "class TestContext:\n    def __init__(self, config, client, reporter):\n        self.config = config\n        self.client = client\n        self.reporter = reporter\n\ndef test_business_flow(context):\n    result = context.client.run()\n    assert result.ok",
+  "codeExplain": [
+    {
+      "line": "class TestContext:",
+      "meaning": "Understand this step as part of the project structure workflow."
+    },
+    {
+      "line": "    def __init__(self, config, client, reporter):",
+      "meaning": "Understand this step as part of the project structure workflow."
+    },
+    {
+      "line": "        self.config = config",
+      "meaning": "Understand this step as part of the project structure workflow."
+    },
+    {
+      "line": "        self.client = client",
+      "meaning": "Understand this step as part of the project structure workflow."
+    },
+    {
+      "line": "        self.reporter = reporter",
+      "meaning": "Understand this step as part of the project structure workflow."
+    }
+  ],
+  "testerProblem": "Your automation suite is growing quickly. Explain how you would implement project structure without making tests harder to read.",
+  "testerHint": "Start with the smallest correct approach, then add negative cases, edge cases and maintainability checks.",
+  "testerSolution": "Use a clear separation of test intent, reusable actions, configuration, test data, evidence and execution. The exact folders can vary; the responsibilities should not.",
+  "interview": [
+    "Where does project structure belong in a framework?",
+    "What trade-off would you make?",
+    "How would you test the framework itself?",
+    "How would this behave in parallel CI?"
+  ],
+  "mistakes": [
+    "Memorizing syntax without understanding the testing goal",
+    "Checking only the happy path",
+    "Hard-coding environment-specific values",
+    "Ignoring failure evidence and cleanup"
+  ],
+  "remember": "A framework is successful when adding or changing tests becomes cheaper, safer and easier to diagnose.",
+  "next": "Next, apply this idea in a realistic tester scenario."
+},
+{
+  "id": 510,
+  "title": "Dependency management",
+  "subtitle": "Keep versions explicit and reproducible",
+  "duration": "20 min",
+  "emoji": "📦",
+  "analogy": "A framework is a factory: Dependency management is one part of the production line. If responsibilities are mixed together, every change creates a ripple effect.",
+  "simple": "Dependency management is a framework-engineering concern that helps automation stay maintainable as the suite and team grow.",
+  "whyTester": [
+    "Scale suites without multiplying maintenance cost",
+    "Make failures diagnosable",
+    "Support multiple environments and execution modes",
+    "Give senior interview answers based on engineering trade-offs"
+  ],
+  "visual": [
+    {
+      "label": "Concept",
+      "value": "Dependency",
+      "detail": "core idea"
+    },
+    {
+      "label": "Tester",
+      "value": "Validate",
+      "detail": "expected behavior"
+    },
+    {
+      "label": "Evidence",
+      "value": "Result",
+      "detail": "proof of outcome"
+    },
+    {
+      "label": "Interview",
+      "value": "Explain",
+      "detail": "reasoning + trade-offs"
+    }
+  ],
+  "code": "class TestContext:\n    def __init__(self, config, client, reporter):\n        self.config = config\n        self.client = client\n        self.reporter = reporter\n\ndef test_business_flow(context):\n    result = context.client.run()\n    assert result.ok",
+  "codeExplain": [
+    {
+      "line": "class TestContext:",
+      "meaning": "Understand this step as part of the dependency management workflow."
+    },
+    {
+      "line": "    def __init__(self, config, client, reporter):",
+      "meaning": "Understand this step as part of the dependency management workflow."
+    },
+    {
+      "line": "        self.config = config",
+      "meaning": "Understand this step as part of the dependency management workflow."
+    },
+    {
+      "line": "        self.client = client",
+      "meaning": "Understand this step as part of the dependency management workflow."
+    },
+    {
+      "line": "        self.reporter = reporter",
+      "meaning": "Understand this step as part of the dependency management workflow."
+    }
+  ],
+  "testerProblem": "Your automation suite is growing quickly. Explain how you would implement dependency management without making tests harder to read.",
+  "testerHint": "Start with the smallest correct approach, then add negative cases, edge cases and maintainability checks.",
+  "testerSolution": "Use a clear separation of test intent, reusable actions, configuration, test data, evidence and execution. The exact folders can vary; the responsibilities should not.",
+  "interview": [
+    "Where does dependency management belong in a framework?",
+    "What trade-off would you make?",
+    "How would you test the framework itself?",
+    "How would this behave in parallel CI?"
+  ],
+  "mistakes": [
+    "Memorizing syntax without understanding the testing goal",
+    "Checking only the happy path",
+    "Hard-coding environment-specific values",
+    "Ignoring failure evidence and cleanup"
+  ],
+  "remember": "A framework is successful when adding or changing tests becomes cheaper, safer and easier to diagnose.",
+  "next": "Next, apply this idea in a realistic tester scenario."
+},
+{
+  "id": 511,
+  "title": "Configuration architecture",
+  "subtitle": "Switch environments without changing test logic",
+  "duration": "20 min",
+  "emoji": "⚙️",
+  "analogy": "A framework is a factory: Configuration architecture is one part of the production line. If responsibilities are mixed together, every change creates a ripple effect.",
+  "simple": "Configuration architecture is a framework-engineering concern that helps automation stay maintainable as the suite and team grow.",
+  "whyTester": [
+    "Scale suites without multiplying maintenance cost",
+    "Make failures diagnosable",
+    "Support multiple environments and execution modes",
+    "Give senior interview answers based on engineering trade-offs"
+  ],
+  "visual": [
+    {
+      "label": "Concept",
+      "value": "Configuration",
+      "detail": "core idea"
+    },
+    {
+      "label": "Tester",
+      "value": "Validate",
+      "detail": "expected behavior"
+    },
+    {
+      "label": "Evidence",
+      "value": "Result",
+      "detail": "proof of outcome"
+    },
+    {
+      "label": "Interview",
+      "value": "Explain",
+      "detail": "reasoning + trade-offs"
+    }
+  ],
+  "code": "class TestContext:\n    def __init__(self, config, client, reporter):\n        self.config = config\n        self.client = client\n        self.reporter = reporter\n\ndef test_business_flow(context):\n    result = context.client.run()\n    assert result.ok",
+  "codeExplain": [
+    {
+      "line": "class TestContext:",
+      "meaning": "Understand this step as part of the configuration architecture workflow."
+    },
+    {
+      "line": "    def __init__(self, config, client, reporter):",
+      "meaning": "Understand this step as part of the configuration architecture workflow."
+    },
+    {
+      "line": "        self.config = config",
+      "meaning": "Understand this step as part of the configuration architecture workflow."
+    },
+    {
+      "line": "        self.client = client",
+      "meaning": "Understand this step as part of the configuration architecture workflow."
+    },
+    {
+      "line": "        self.reporter = reporter",
+      "meaning": "Understand this step as part of the configuration architecture workflow."
+    }
+  ],
+  "testerProblem": "Your automation suite is growing quickly. Explain how you would implement configuration architecture without making tests harder to read.",
+  "testerHint": "Start with the smallest correct approach, then add negative cases, edge cases and maintainability checks.",
+  "testerSolution": "Use a clear separation of test intent, reusable actions, configuration, test data, evidence and execution. The exact folders can vary; the responsibilities should not.",
+  "interview": [
+    "Where does configuration architecture belong in a framework?",
+    "What trade-off would you make?",
+    "How would you test the framework itself?",
+    "How would this behave in parallel CI?"
+  ],
+  "mistakes": [
+    "Memorizing syntax without understanding the testing goal",
+    "Checking only the happy path",
+    "Hard-coding environment-specific values",
+    "Ignoring failure evidence and cleanup"
+  ],
+  "remember": "A framework is successful when adding or changing tests becomes cheaper, safer and easier to diagnose.",
+  "next": "Next, apply this idea in a realistic tester scenario."
+},
+{
+  "id": 512,
+  "title": "Secrets management",
+  "subtitle": "Protect credentials, tokens and certificates",
+  "duration": "20 min",
+  "emoji": "🔐",
+  "analogy": "A framework is a factory: Secrets management is one part of the production line. If responsibilities are mixed together, every change creates a ripple effect.",
+  "simple": "Secrets management is a framework-engineering concern that helps automation stay maintainable as the suite and team grow.",
+  "whyTester": [
+    "Scale suites without multiplying maintenance cost",
+    "Make failures diagnosable",
+    "Support multiple environments and execution modes",
+    "Give senior interview answers based on engineering trade-offs"
+  ],
+  "visual": [
+    {
+      "label": "Concept",
+      "value": "Secrets",
+      "detail": "core idea"
+    },
+    {
+      "label": "Tester",
+      "value": "Validate",
+      "detail": "expected behavior"
+    },
+    {
+      "label": "Evidence",
+      "value": "Result",
+      "detail": "proof of outcome"
+    },
+    {
+      "label": "Interview",
+      "value": "Explain",
+      "detail": "reasoning + trade-offs"
+    }
+  ],
+  "code": "class TestContext:\n    def __init__(self, config, client, reporter):\n        self.config = config\n        self.client = client\n        self.reporter = reporter\n\ndef test_business_flow(context):\n    result = context.client.run()\n    assert result.ok",
+  "codeExplain": [
+    {
+      "line": "class TestContext:",
+      "meaning": "Understand this step as part of the secrets management workflow."
+    },
+    {
+      "line": "    def __init__(self, config, client, reporter):",
+      "meaning": "Understand this step as part of the secrets management workflow."
+    },
+    {
+      "line": "        self.config = config",
+      "meaning": "Understand this step as part of the secrets management workflow."
+    },
+    {
+      "line": "        self.client = client",
+      "meaning": "Understand this step as part of the secrets management workflow."
+    },
+    {
+      "line": "        self.reporter = reporter",
+      "meaning": "Understand this step as part of the secrets management workflow."
+    }
+  ],
+  "testerProblem": "Your automation suite is growing quickly. Explain how you would implement secrets management without making tests harder to read.",
+  "testerHint": "Start with the smallest correct approach, then add negative cases, edge cases and maintainability checks.",
+  "testerSolution": "Use a clear separation of test intent, reusable actions, configuration, test data, evidence and execution. The exact folders can vary; the responsibilities should not.",
+  "interview": [
+    "Where does secrets management belong in a framework?",
+    "What trade-off would you make?",
+    "How would you test the framework itself?",
+    "How would this behave in parallel CI?"
+  ],
+  "mistakes": [
+    "Memorizing syntax without understanding the testing goal",
+    "Checking only the happy path",
+    "Hard-coding environment-specific values",
+    "Ignoring failure evidence and cleanup"
+  ],
+  "remember": "A framework is successful when adding or changing tests becomes cheaper, safer and easier to diagnose.",
+  "next": "Next, apply this idea in a realistic tester scenario."
+},
+{
+  "id": 513,
+  "title": "Page Object Model done right",
+  "subtitle": "Keep UI mechanics separate from business intent",
+  "duration": "20 min",
+  "emoji": "🧱",
+  "analogy": "A framework is a factory: Page Object Model done right is one part of the production line. If responsibilities are mixed together, every change creates a ripple effect.",
+  "simple": "Page Object Model done right is a framework-engineering concern that helps automation stay maintainable as the suite and team grow.",
+  "whyTester": [
+    "Scale suites without multiplying maintenance cost",
+    "Make failures diagnosable",
+    "Support multiple environments and execution modes",
+    "Give senior interview answers based on engineering trade-offs"
+  ],
+  "visual": [
+    {
+      "label": "Concept",
+      "value": "Page",
+      "detail": "core idea"
+    },
+    {
+      "label": "Tester",
+      "value": "Validate",
+      "detail": "expected behavior"
+    },
+    {
+      "label": "Evidence",
+      "value": "Result",
+      "detail": "proof of outcome"
+    },
+    {
+      "label": "Interview",
+      "value": "Explain",
+      "detail": "reasoning + trade-offs"
+    }
+  ],
+  "code": "class TestContext:\n    def __init__(self, config, client, reporter):\n        self.config = config\n        self.client = client\n        self.reporter = reporter\n\ndef test_business_flow(context):\n    result = context.client.run()\n    assert result.ok",
+  "codeExplain": [
+    {
+      "line": "class TestContext:",
+      "meaning": "Understand this step as part of the page object model done right workflow."
+    },
+    {
+      "line": "    def __init__(self, config, client, reporter):",
+      "meaning": "Understand this step as part of the page object model done right workflow."
+    },
+    {
+      "line": "        self.config = config",
+      "meaning": "Understand this step as part of the page object model done right workflow."
+    },
+    {
+      "line": "        self.client = client",
+      "meaning": "Understand this step as part of the page object model done right workflow."
+    },
+    {
+      "line": "        self.reporter = reporter",
+      "meaning": "Understand this step as part of the page object model done right workflow."
+    }
+  ],
+  "testerProblem": "Your automation suite is growing quickly. Explain how you would implement page object model done right without making tests harder to read.",
+  "testerHint": "Start with the smallest correct approach, then add negative cases, edge cases and maintainability checks.",
+  "testerSolution": "Use a clear separation of test intent, reusable actions, configuration, test data, evidence and execution. The exact folders can vary; the responsibilities should not.",
+  "interview": [
+    "Where does page object model done right belong in a framework?",
+    "What trade-off would you make?",
+    "How would you test the framework itself?",
+    "How would this behave in parallel CI?"
+  ],
+  "mistakes": [
+    "Memorizing syntax without understanding the testing goal",
+    "Checking only the happy path",
+    "Hard-coding environment-specific values",
+    "Ignoring failure evidence and cleanup"
+  ],
+  "remember": "A framework is successful when adding or changing tests becomes cheaper, safer and easier to diagnose.",
+  "next": "Next, apply this idea in a realistic tester scenario."
+},
+{
+  "id": 514,
+  "title": "Component objects",
+  "subtitle": "Model reusable widgets such as tables, menus and dialogs",
+  "duration": "20 min",
+  "emoji": "🧩",
+  "analogy": "A framework is a factory: Component objects is one part of the production line. If responsibilities are mixed together, every change creates a ripple effect.",
+  "simple": "Component objects is a framework-engineering concern that helps automation stay maintainable as the suite and team grow.",
+  "whyTester": [
+    "Scale suites without multiplying maintenance cost",
+    "Make failures diagnosable",
+    "Support multiple environments and execution modes",
+    "Give senior interview answers based on engineering trade-offs"
+  ],
+  "visual": [
+    {
+      "label": "Concept",
+      "value": "Component",
+      "detail": "core idea"
+    },
+    {
+      "label": "Tester",
+      "value": "Validate",
+      "detail": "expected behavior"
+    },
+    {
+      "label": "Evidence",
+      "value": "Result",
+      "detail": "proof of outcome"
+    },
+    {
+      "label": "Interview",
+      "value": "Explain",
+      "detail": "reasoning + trade-offs"
+    }
+  ],
+  "code": "class TestContext:\n    def __init__(self, config, client, reporter):\n        self.config = config\n        self.client = client\n        self.reporter = reporter\n\ndef test_business_flow(context):\n    result = context.client.run()\n    assert result.ok",
+  "codeExplain": [
+    {
+      "line": "class TestContext:",
+      "meaning": "Understand this step as part of the component objects workflow."
+    },
+    {
+      "line": "    def __init__(self, config, client, reporter):",
+      "meaning": "Understand this step as part of the component objects workflow."
+    },
+    {
+      "line": "        self.config = config",
+      "meaning": "Understand this step as part of the component objects workflow."
+    },
+    {
+      "line": "        self.client = client",
+      "meaning": "Understand this step as part of the component objects workflow."
+    },
+    {
+      "line": "        self.reporter = reporter",
+      "meaning": "Understand this step as part of the component objects workflow."
+    }
+  ],
+  "testerProblem": "Your automation suite is growing quickly. Explain how you would implement component objects without making tests harder to read.",
+  "testerHint": "Start with the smallest correct approach, then add negative cases, edge cases and maintainability checks.",
+  "testerSolution": "Use a clear separation of test intent, reusable actions, configuration, test data, evidence and execution. The exact folders can vary; the responsibilities should not.",
+  "interview": [
+    "Where does component objects belong in a framework?",
+    "What trade-off would you make?",
+    "How would you test the framework itself?",
+    "How would this behave in parallel CI?"
+  ],
+  "mistakes": [
+    "Memorizing syntax without understanding the testing goal",
+    "Checking only the happy path",
+    "Hard-coding environment-specific values",
+    "Ignoring failure evidence and cleanup"
+  ],
+  "remember": "A framework is successful when adding or changing tests becomes cheaper, safer and easier to diagnose.",
+  "next": "Next, apply this idea in a realistic tester scenario."
+},
+{
+  "id": 515,
+  "title": "API client layer",
+  "subtitle": "Centralize request behavior and common assertions",
+  "duration": "20 min",
+  "emoji": "🔌",
+  "analogy": "A framework is a factory: API client layer is one part of the production line. If responsibilities are mixed together, every change creates a ripple effect.",
+  "simple": "API client layer is a framework-engineering concern that helps automation stay maintainable as the suite and team grow.",
+  "whyTester": [
+    "Scale suites without multiplying maintenance cost",
+    "Make failures diagnosable",
+    "Support multiple environments and execution modes",
+    "Give senior interview answers based on engineering trade-offs"
+  ],
+  "visual": [
+    {
+      "label": "Concept",
+      "value": "API",
+      "detail": "core idea"
+    },
+    {
+      "label": "Tester",
+      "value": "Validate",
+      "detail": "expected behavior"
+    },
+    {
+      "label": "Evidence",
+      "value": "Result",
+      "detail": "proof of outcome"
+    },
+    {
+      "label": "Interview",
+      "value": "Explain",
+      "detail": "reasoning + trade-offs"
+    }
+  ],
+  "code": "class TestContext:\n    def __init__(self, config, client, reporter):\n        self.config = config\n        self.client = client\n        self.reporter = reporter\n\ndef test_business_flow(context):\n    result = context.client.run()\n    assert result.ok",
+  "codeExplain": [
+    {
+      "line": "class TestContext:",
+      "meaning": "Understand this step as part of the api client layer workflow."
+    },
+    {
+      "line": "    def __init__(self, config, client, reporter):",
+      "meaning": "Understand this step as part of the api client layer workflow."
+    },
+    {
+      "line": "        self.config = config",
+      "meaning": "Understand this step as part of the api client layer workflow."
+    },
+    {
+      "line": "        self.client = client",
+      "meaning": "Understand this step as part of the api client layer workflow."
+    },
+    {
+      "line": "        self.reporter = reporter",
+      "meaning": "Understand this step as part of the api client layer workflow."
+    }
+  ],
+  "testerProblem": "Your automation suite is growing quickly. Explain how you would implement api client layer without making tests harder to read.",
+  "testerHint": "Start with the smallest correct approach, then add negative cases, edge cases and maintainability checks.",
+  "testerSolution": "Use a clear separation of test intent, reusable actions, configuration, test data, evidence and execution. The exact folders can vary; the responsibilities should not.",
+  "interview": [
+    "Where does api client layer belong in a framework?",
+    "What trade-off would you make?",
+    "How would you test the framework itself?",
+    "How would this behave in parallel CI?"
+  ],
+  "mistakes": [
+    "Memorizing syntax without understanding the testing goal",
+    "Checking only the happy path",
+    "Hard-coding environment-specific values",
+    "Ignoring failure evidence and cleanup"
+  ],
+  "remember": "A framework is successful when adding or changing tests becomes cheaper, safer and easier to diagnose.",
+  "next": "Next, apply this idea in a realistic tester scenario."
+},
+{
+  "id": 516,
+  "title": "Fixtures and lifecycle",
+  "subtitle": "Control setup, teardown and resource scope",
+  "duration": "20 min",
+  "emoji": "🧪",
+  "analogy": "A framework is a factory: Fixtures and lifecycle is one part of the production line. If responsibilities are mixed together, every change creates a ripple effect.",
+  "simple": "Fixtures and lifecycle is a framework-engineering concern that helps automation stay maintainable as the suite and team grow.",
+  "whyTester": [
+    "Scale suites without multiplying maintenance cost",
+    "Make failures diagnosable",
+    "Support multiple environments and execution modes",
+    "Give senior interview answers based on engineering trade-offs"
+  ],
+  "visual": [
+    {
+      "label": "Concept",
+      "value": "Fixtures",
+      "detail": "core idea"
+    },
+    {
+      "label": "Tester",
+      "value": "Validate",
+      "detail": "expected behavior"
+    },
+    {
+      "label": "Evidence",
+      "value": "Result",
+      "detail": "proof of outcome"
+    },
+    {
+      "label": "Interview",
+      "value": "Explain",
+      "detail": "reasoning + trade-offs"
+    }
+  ],
+  "code": "class TestContext:\n    def __init__(self, config, client, reporter):\n        self.config = config\n        self.client = client\n        self.reporter = reporter\n\ndef test_business_flow(context):\n    result = context.client.run()\n    assert result.ok",
+  "codeExplain": [
+    {
+      "line": "class TestContext:",
+      "meaning": "Understand this step as part of the fixtures and lifecycle workflow."
+    },
+    {
+      "line": "    def __init__(self, config, client, reporter):",
+      "meaning": "Understand this step as part of the fixtures and lifecycle workflow."
+    },
+    {
+      "line": "        self.config = config",
+      "meaning": "Understand this step as part of the fixtures and lifecycle workflow."
+    },
+    {
+      "line": "        self.client = client",
+      "meaning": "Understand this step as part of the fixtures and lifecycle workflow."
+    },
+    {
+      "line": "        self.reporter = reporter",
+      "meaning": "Understand this step as part of the fixtures and lifecycle workflow."
+    }
+  ],
+  "testerProblem": "Your automation suite is growing quickly. Explain how you would implement fixtures and lifecycle without making tests harder to read.",
+  "testerHint": "Start with the smallest correct approach, then add negative cases, edge cases and maintainability checks.",
+  "testerSolution": "Use a clear separation of test intent, reusable actions, configuration, test data, evidence and execution. The exact folders can vary; the responsibilities should not.",
+  "interview": [
+    "Where does fixtures and lifecycle belong in a framework?",
+    "What trade-off would you make?",
+    "How would you test the framework itself?",
+    "How would this behave in parallel CI?"
+  ],
+  "mistakes": [
+    "Memorizing syntax without understanding the testing goal",
+    "Checking only the happy path",
+    "Hard-coding environment-specific values",
+    "Ignoring failure evidence and cleanup"
+  ],
+  "remember": "A framework is successful when adding or changing tests becomes cheaper, safer and easier to diagnose.",
+  "next": "Next, apply this idea in a realistic tester scenario."
+},
+{
+  "id": 517,
+  "title": "Test data builders",
+  "subtitle": "Create readable data for complex scenarios",
+  "duration": "20 min",
+  "emoji": "🏭",
+  "analogy": "A framework is a factory: Test data builders is one part of the production line. If responsibilities are mixed together, every change creates a ripple effect.",
+  "simple": "Test data builders is a framework-engineering concern that helps automation stay maintainable as the suite and team grow.",
+  "whyTester": [
+    "Scale suites without multiplying maintenance cost",
+    "Make failures diagnosable",
+    "Support multiple environments and execution modes",
+    "Give senior interview answers based on engineering trade-offs"
+  ],
+  "visual": [
+    {
+      "label": "Concept",
+      "value": "Test",
+      "detail": "core idea"
+    },
+    {
+      "label": "Tester",
+      "value": "Validate",
+      "detail": "expected behavior"
+    },
+    {
+      "label": "Evidence",
+      "value": "Result",
+      "detail": "proof of outcome"
+    },
+    {
+      "label": "Interview",
+      "value": "Explain",
+      "detail": "reasoning + trade-offs"
+    }
+  ],
+  "code": "class TestContext:\n    def __init__(self, config, client, reporter):\n        self.config = config\n        self.client = client\n        self.reporter = reporter\n\ndef test_business_flow(context):\n    result = context.client.run()\n    assert result.ok",
+  "codeExplain": [
+    {
+      "line": "class TestContext:",
+      "meaning": "Understand this step as part of the test data builders workflow."
+    },
+    {
+      "line": "    def __init__(self, config, client, reporter):",
+      "meaning": "Understand this step as part of the test data builders workflow."
+    },
+    {
+      "line": "        self.config = config",
+      "meaning": "Understand this step as part of the test data builders workflow."
+    },
+    {
+      "line": "        self.client = client",
+      "meaning": "Understand this step as part of the test data builders workflow."
+    },
+    {
+      "line": "        self.reporter = reporter",
+      "meaning": "Understand this step as part of the test data builders workflow."
+    }
+  ],
+  "testerProblem": "Your automation suite is growing quickly. Explain how you would implement test data builders without making tests harder to read.",
+  "testerHint": "Start with the smallest correct approach, then add negative cases, edge cases and maintainability checks.",
+  "testerSolution": "Use a clear separation of test intent, reusable actions, configuration, test data, evidence and execution. The exact folders can vary; the responsibilities should not.",
+  "interview": [
+    "Where does test data builders belong in a framework?",
+    "What trade-off would you make?",
+    "How would you test the framework itself?",
+    "How would this behave in parallel CI?"
+  ],
+  "mistakes": [
+    "Memorizing syntax without understanding the testing goal",
+    "Checking only the happy path",
+    "Hard-coding environment-specific values",
+    "Ignoring failure evidence and cleanup"
+  ],
+  "remember": "A framework is successful when adding or changing tests becomes cheaper, safer and easier to diagnose.",
+  "next": "Next, apply this idea in a realistic tester scenario."
+},
+{
+  "id": 518,
+  "title": "Factories and strategies",
+  "subtitle": "Choose behavior without giant if/else blocks",
+  "duration": "20 min",
+  "emoji": "🧠",
+  "analogy": "A framework is a factory: Factories and strategies is one part of the production line. If responsibilities are mixed together, every change creates a ripple effect.",
+  "simple": "Factories and strategies is a framework-engineering concern that helps automation stay maintainable as the suite and team grow.",
+  "whyTester": [
+    "Scale suites without multiplying maintenance cost",
+    "Make failures diagnosable",
+    "Support multiple environments and execution modes",
+    "Give senior interview answers based on engineering trade-offs"
+  ],
+  "visual": [
+    {
+      "label": "Concept",
+      "value": "Factories",
+      "detail": "core idea"
+    },
+    {
+      "label": "Tester",
+      "value": "Validate",
+      "detail": "expected behavior"
+    },
+    {
+      "label": "Evidence",
+      "value": "Result",
+      "detail": "proof of outcome"
+    },
+    {
+      "label": "Interview",
+      "value": "Explain",
+      "detail": "reasoning + trade-offs"
+    }
+  ],
+  "code": "class TestContext:\n    def __init__(self, config, client, reporter):\n        self.config = config\n        self.client = client\n        self.reporter = reporter\n\ndef test_business_flow(context):\n    result = context.client.run()\n    assert result.ok",
+  "codeExplain": [
+    {
+      "line": "class TestContext:",
+      "meaning": "Understand this step as part of the factories and strategies workflow."
+    },
+    {
+      "line": "    def __init__(self, config, client, reporter):",
+      "meaning": "Understand this step as part of the factories and strategies workflow."
+    },
+    {
+      "line": "        self.config = config",
+      "meaning": "Understand this step as part of the factories and strategies workflow."
+    },
+    {
+      "line": "        self.client = client",
+      "meaning": "Understand this step as part of the factories and strategies workflow."
+    },
+    {
+      "line": "        self.reporter = reporter",
+      "meaning": "Understand this step as part of the factories and strategies workflow."
+    }
+  ],
+  "testerProblem": "Your automation suite is growing quickly. Explain how you would implement factories and strategies without making tests harder to read.",
+  "testerHint": "Start with the smallest correct approach, then add negative cases, edge cases and maintainability checks.",
+  "testerSolution": "Use a clear separation of test intent, reusable actions, configuration, test data, evidence and execution. The exact folders can vary; the responsibilities should not.",
+  "interview": [
+    "Where does factories and strategies belong in a framework?",
+    "What trade-off would you make?",
+    "How would you test the framework itself?",
+    "How would this behave in parallel CI?"
+  ],
+  "mistakes": [
+    "Memorizing syntax without understanding the testing goal",
+    "Checking only the happy path",
+    "Hard-coding environment-specific values",
+    "Ignoring failure evidence and cleanup"
+  ],
+  "remember": "A framework is successful when adding or changing tests becomes cheaper, safer and easier to diagnose.",
+  "next": "Next, apply this idea in a realistic tester scenario."
+},
+{
+  "id": 519,
+  "title": "Logging architecture",
+  "subtitle": "Make failures diagnosable without leaking secrets",
+  "duration": "20 min",
+  "emoji": "📝",
+  "analogy": "A framework is a factory: Logging architecture is one part of the production line. If responsibilities are mixed together, every change creates a ripple effect.",
+  "simple": "Logging architecture is a framework-engineering concern that helps automation stay maintainable as the suite and team grow.",
+  "whyTester": [
+    "Scale suites without multiplying maintenance cost",
+    "Make failures diagnosable",
+    "Support multiple environments and execution modes",
+    "Give senior interview answers based on engineering trade-offs"
+  ],
+  "visual": [
+    {
+      "label": "Concept",
+      "value": "Logging",
+      "detail": "core idea"
+    },
+    {
+      "label": "Tester",
+      "value": "Validate",
+      "detail": "expected behavior"
+    },
+    {
+      "label": "Evidence",
+      "value": "Result",
+      "detail": "proof of outcome"
+    },
+    {
+      "label": "Interview",
+      "value": "Explain",
+      "detail": "reasoning + trade-offs"
+    }
+  ],
+  "code": "class TestContext:\n    def __init__(self, config, client, reporter):\n        self.config = config\n        self.client = client\n        self.reporter = reporter\n\ndef test_business_flow(context):\n    result = context.client.run()\n    assert result.ok",
+  "codeExplain": [
+    {
+      "line": "class TestContext:",
+      "meaning": "Understand this step as part of the logging architecture workflow."
+    },
+    {
+      "line": "    def __init__(self, config, client, reporter):",
+      "meaning": "Understand this step as part of the logging architecture workflow."
+    },
+    {
+      "line": "        self.config = config",
+      "meaning": "Understand this step as part of the logging architecture workflow."
+    },
+    {
+      "line": "        self.client = client",
+      "meaning": "Understand this step as part of the logging architecture workflow."
+    },
+    {
+      "line": "        self.reporter = reporter",
+      "meaning": "Understand this step as part of the logging architecture workflow."
+    }
+  ],
+  "testerProblem": "Your automation suite is growing quickly. Explain how you would implement logging architecture without making tests harder to read.",
+  "testerHint": "Start with the smallest correct approach, then add negative cases, edge cases and maintainability checks.",
+  "testerSolution": "Use a clear separation of test intent, reusable actions, configuration, test data, evidence and execution. The exact folders can vary; the responsibilities should not.",
+  "interview": [
+    "Where does logging architecture belong in a framework?",
+    "What trade-off would you make?",
+    "How would you test the framework itself?",
+    "How would this behave in parallel CI?"
+  ],
+  "mistakes": [
+    "Memorizing syntax without understanding the testing goal",
+    "Checking only the happy path",
+    "Hard-coding environment-specific values",
+    "Ignoring failure evidence and cleanup"
+  ],
+  "remember": "A framework is successful when adding or changing tests becomes cheaper, safer and easier to diagnose.",
+  "next": "Next, apply this idea in a realistic tester scenario."
+},
+{
+  "id": 520,
+  "title": "Reporting and evidence",
+  "subtitle": "Capture screenshots, logs, requests and test metadata",
+  "duration": "20 min",
+  "emoji": "📊",
+  "analogy": "A framework is a factory: Reporting and evidence is one part of the production line. If responsibilities are mixed together, every change creates a ripple effect.",
+  "simple": "Reporting and evidence is a framework-engineering concern that helps automation stay maintainable as the suite and team grow.",
+  "whyTester": [
+    "Scale suites without multiplying maintenance cost",
+    "Make failures diagnosable",
+    "Support multiple environments and execution modes",
+    "Give senior interview answers based on engineering trade-offs"
+  ],
+  "visual": [
+    {
+      "label": "Concept",
+      "value": "Reporting",
+      "detail": "core idea"
+    },
+    {
+      "label": "Tester",
+      "value": "Validate",
+      "detail": "expected behavior"
+    },
+    {
+      "label": "Evidence",
+      "value": "Result",
+      "detail": "proof of outcome"
+    },
+    {
+      "label": "Interview",
+      "value": "Explain",
+      "detail": "reasoning + trade-offs"
+    }
+  ],
+  "code": "class TestContext:\n    def __init__(self, config, client, reporter):\n        self.config = config\n        self.client = client\n        self.reporter = reporter\n\ndef test_business_flow(context):\n    result = context.client.run()\n    assert result.ok",
+  "codeExplain": [
+    {
+      "line": "class TestContext:",
+      "meaning": "Understand this step as part of the reporting and evidence workflow."
+    },
+    {
+      "line": "    def __init__(self, config, client, reporter):",
+      "meaning": "Understand this step as part of the reporting and evidence workflow."
+    },
+    {
+      "line": "        self.config = config",
+      "meaning": "Understand this step as part of the reporting and evidence workflow."
+    },
+    {
+      "line": "        self.client = client",
+      "meaning": "Understand this step as part of the reporting and evidence workflow."
+    },
+    {
+      "line": "        self.reporter = reporter",
+      "meaning": "Understand this step as part of the reporting and evidence workflow."
+    }
+  ],
+  "testerProblem": "Your automation suite is growing quickly. Explain how you would implement reporting and evidence without making tests harder to read.",
+  "testerHint": "Start with the smallest correct approach, then add negative cases, edge cases and maintainability checks.",
+  "testerSolution": "Use a clear separation of test intent, reusable actions, configuration, test data, evidence and execution. The exact folders can vary; the responsibilities should not.",
+  "interview": [
+    "Where does reporting and evidence belong in a framework?",
+    "What trade-off would you make?",
+    "How would you test the framework itself?",
+    "How would this behave in parallel CI?"
+  ],
+  "mistakes": [
+    "Memorizing syntax without understanding the testing goal",
+    "Checking only the happy path",
+    "Hard-coding environment-specific values",
+    "Ignoring failure evidence and cleanup"
+  ],
+  "remember": "A framework is successful when adding or changing tests becomes cheaper, safer and easier to diagnose.",
+  "next": "Next, apply this idea in a realistic tester scenario."
+},
+{
+  "id": 521,
+  "title": "Retry policy",
+  "subtitle": "Retry only transient infrastructure failures",
+  "duration": "20 min",
+  "emoji": "🔁",
+  "analogy": "A framework is a factory: Retry policy is one part of the production line. If responsibilities are mixed together, every change creates a ripple effect.",
+  "simple": "Retry policy is a framework-engineering concern that helps automation stay maintainable as the suite and team grow.",
+  "whyTester": [
+    "Scale suites without multiplying maintenance cost",
+    "Make failures diagnosable",
+    "Support multiple environments and execution modes",
+    "Give senior interview answers based on engineering trade-offs"
+  ],
+  "visual": [
+    {
+      "label": "Concept",
+      "value": "Retry",
+      "detail": "core idea"
+    },
+    {
+      "label": "Tester",
+      "value": "Validate",
+      "detail": "expected behavior"
+    },
+    {
+      "label": "Evidence",
+      "value": "Result",
+      "detail": "proof of outcome"
+    },
+    {
+      "label": "Interview",
+      "value": "Explain",
+      "detail": "reasoning + trade-offs"
+    }
+  ],
+  "code": "class TestContext:\n    def __init__(self, config, client, reporter):\n        self.config = config\n        self.client = client\n        self.reporter = reporter\n\ndef test_business_flow(context):\n    result = context.client.run()\n    assert result.ok",
+  "codeExplain": [
+    {
+      "line": "class TestContext:",
+      "meaning": "Understand this step as part of the retry policy workflow."
+    },
+    {
+      "line": "    def __init__(self, config, client, reporter):",
+      "meaning": "Understand this step as part of the retry policy workflow."
+    },
+    {
+      "line": "        self.config = config",
+      "meaning": "Understand this step as part of the retry policy workflow."
+    },
+    {
+      "line": "        self.client = client",
+      "meaning": "Understand this step as part of the retry policy workflow."
+    },
+    {
+      "line": "        self.reporter = reporter",
+      "meaning": "Understand this step as part of the retry policy workflow."
+    }
+  ],
+  "testerProblem": "Your automation suite is growing quickly. Explain how you would implement retry policy without making tests harder to read.",
+  "testerHint": "Start with the smallest correct approach, then add negative cases, edge cases and maintainability checks.",
+  "testerSolution": "Use a clear separation of test intent, reusable actions, configuration, test data, evidence and execution. The exact folders can vary; the responsibilities should not.",
+  "interview": [
+    "Where does retry policy belong in a framework?",
+    "What trade-off would you make?",
+    "How would you test the framework itself?",
+    "How would this behave in parallel CI?"
+  ],
+  "mistakes": [
+    "Memorizing syntax without understanding the testing goal",
+    "Checking only the happy path",
+    "Hard-coding environment-specific values",
+    "Ignoring failure evidence and cleanup"
+  ],
+  "remember": "A framework is successful when adding or changing tests becomes cheaper, safer and easier to diagnose.",
+  "next": "Next, apply this idea in a realistic tester scenario."
+},
+{
+  "id": 522,
+  "title": "Parallel execution",
+  "subtitle": "Scale safely without shared-state collisions",
+  "duration": "20 min",
+  "emoji": "⚡",
+  "analogy": "A framework is a factory: Parallel execution is one part of the production line. If responsibilities are mixed together, every change creates a ripple effect.",
+  "simple": "Parallel execution is a framework-engineering concern that helps automation stay maintainable as the suite and team grow.",
+  "whyTester": [
+    "Scale suites without multiplying maintenance cost",
+    "Make failures diagnosable",
+    "Support multiple environments and execution modes",
+    "Give senior interview answers based on engineering trade-offs"
+  ],
+  "visual": [
+    {
+      "label": "Concept",
+      "value": "Parallel",
+      "detail": "core idea"
+    },
+    {
+      "label": "Tester",
+      "value": "Validate",
+      "detail": "expected behavior"
+    },
+    {
+      "label": "Evidence",
+      "value": "Result",
+      "detail": "proof of outcome"
+    },
+    {
+      "label": "Interview",
+      "value": "Explain",
+      "detail": "reasoning + trade-offs"
+    }
+  ],
+  "code": "class TestContext:\n    def __init__(self, config, client, reporter):\n        self.config = config\n        self.client = client\n        self.reporter = reporter\n\ndef test_business_flow(context):\n    result = context.client.run()\n    assert result.ok",
+  "codeExplain": [
+    {
+      "line": "class TestContext:",
+      "meaning": "Understand this step as part of the parallel execution workflow."
+    },
+    {
+      "line": "    def __init__(self, config, client, reporter):",
+      "meaning": "Understand this step as part of the parallel execution workflow."
+    },
+    {
+      "line": "        self.config = config",
+      "meaning": "Understand this step as part of the parallel execution workflow."
+    },
+    {
+      "line": "        self.client = client",
+      "meaning": "Understand this step as part of the parallel execution workflow."
+    },
+    {
+      "line": "        self.reporter = reporter",
+      "meaning": "Understand this step as part of the parallel execution workflow."
+    }
+  ],
+  "testerProblem": "Your automation suite is growing quickly. Explain how you would implement parallel execution without making tests harder to read.",
+  "testerHint": "Start with the smallest correct approach, then add negative cases, edge cases and maintainability checks.",
+  "testerSolution": "Use a clear separation of test intent, reusable actions, configuration, test data, evidence and execution. The exact folders can vary; the responsibilities should not.",
+  "interview": [
+    "Where does parallel execution belong in a framework?",
+    "What trade-off would you make?",
+    "How would you test the framework itself?",
+    "How would this behave in parallel CI?"
+  ],
+  "mistakes": [
+    "Memorizing syntax without understanding the testing goal",
+    "Checking only the happy path",
+    "Hard-coding environment-specific values",
+    "Ignoring failure evidence and cleanup"
+  ],
+  "remember": "A framework is successful when adding or changing tests becomes cheaper, safer and easier to diagnose.",
+  "next": "Next, apply this idea in a realistic tester scenario."
+},
+{
+  "id": 523,
+  "title": "Test tagging",
+  "subtitle": "Organize smoke, regression, critical and feature suites",
+  "duration": "20 min",
+  "emoji": "🏷️",
+  "analogy": "A framework is a factory: Test tagging is one part of the production line. If responsibilities are mixed together, every change creates a ripple effect.",
+  "simple": "Test tagging is a framework-engineering concern that helps automation stay maintainable as the suite and team grow.",
+  "whyTester": [
+    "Scale suites without multiplying maintenance cost",
+    "Make failures diagnosable",
+    "Support multiple environments and execution modes",
+    "Give senior interview answers based on engineering trade-offs"
+  ],
+  "visual": [
+    {
+      "label": "Concept",
+      "value": "Test",
+      "detail": "core idea"
+    },
+    {
+      "label": "Tester",
+      "value": "Validate",
+      "detail": "expected behavior"
+    },
+    {
+      "label": "Evidence",
+      "value": "Result",
+      "detail": "proof of outcome"
+    },
+    {
+      "label": "Interview",
+      "value": "Explain",
+      "detail": "reasoning + trade-offs"
+    }
+  ],
+  "code": "class TestContext:\n    def __init__(self, config, client, reporter):\n        self.config = config\n        self.client = client\n        self.reporter = reporter\n\ndef test_business_flow(context):\n    result = context.client.run()\n    assert result.ok",
+  "codeExplain": [
+    {
+      "line": "class TestContext:",
+      "meaning": "Understand this step as part of the test tagging workflow."
+    },
+    {
+      "line": "    def __init__(self, config, client, reporter):",
+      "meaning": "Understand this step as part of the test tagging workflow."
+    },
+    {
+      "line": "        self.config = config",
+      "meaning": "Understand this step as part of the test tagging workflow."
+    },
+    {
+      "line": "        self.client = client",
+      "meaning": "Understand this step as part of the test tagging workflow."
+    },
+    {
+      "line": "        self.reporter = reporter",
+      "meaning": "Understand this step as part of the test tagging workflow."
+    }
+  ],
+  "testerProblem": "Your automation suite is growing quickly. Explain how you would implement test tagging without making tests harder to read.",
+  "testerHint": "Start with the smallest correct approach, then add negative cases, edge cases and maintainability checks.",
+  "testerSolution": "Use a clear separation of test intent, reusable actions, configuration, test data, evidence and execution. The exact folders can vary; the responsibilities should not.",
+  "interview": [
+    "Where does test tagging belong in a framework?",
+    "What trade-off would you make?",
+    "How would you test the framework itself?",
+    "How would this behave in parallel CI?"
+  ],
+  "mistakes": [
+    "Memorizing syntax without understanding the testing goal",
+    "Checking only the happy path",
+    "Hard-coding environment-specific values",
+    "Ignoring failure evidence and cleanup"
+  ],
+  "remember": "A framework is successful when adding or changing tests becomes cheaper, safer and easier to diagnose.",
+  "next": "Next, apply this idea in a realistic tester scenario."
+},
+{
+  "id": 524,
+  "title": "Environment promotion",
+  "subtitle": "Move the same suite across dev, QA, staging and production-like environments",
+  "duration": "20 min",
+  "emoji": "🌍",
+  "analogy": "A framework is a factory: Environment promotion is one part of the production line. If responsibilities are mixed together, every change creates a ripple effect.",
+  "simple": "Environment promotion is a framework-engineering concern that helps automation stay maintainable as the suite and team grow.",
+  "whyTester": [
+    "Scale suites without multiplying maintenance cost",
+    "Make failures diagnosable",
+    "Support multiple environments and execution modes",
+    "Give senior interview answers based on engineering trade-offs"
+  ],
+  "visual": [
+    {
+      "label": "Concept",
+      "value": "Environment",
+      "detail": "core idea"
+    },
+    {
+      "label": "Tester",
+      "value": "Validate",
+      "detail": "expected behavior"
+    },
+    {
+      "label": "Evidence",
+      "value": "Result",
+      "detail": "proof of outcome"
+    },
+    {
+      "label": "Interview",
+      "value": "Explain",
+      "detail": "reasoning + trade-offs"
+    }
+  ],
+  "code": "class TestContext:\n    def __init__(self, config, client, reporter):\n        self.config = config\n        self.client = client\n        self.reporter = reporter\n\ndef test_business_flow(context):\n    result = context.client.run()\n    assert result.ok",
+  "codeExplain": [
+    {
+      "line": "class TestContext:",
+      "meaning": "Understand this step as part of the environment promotion workflow."
+    },
+    {
+      "line": "    def __init__(self, config, client, reporter):",
+      "meaning": "Understand this step as part of the environment promotion workflow."
+    },
+    {
+      "line": "        self.config = config",
+      "meaning": "Understand this step as part of the environment promotion workflow."
+    },
+    {
+      "line": "        self.client = client",
+      "meaning": "Understand this step as part of the environment promotion workflow."
+    },
+    {
+      "line": "        self.reporter = reporter",
+      "meaning": "Understand this step as part of the environment promotion workflow."
+    }
+  ],
+  "testerProblem": "Your automation suite is growing quickly. Explain how you would implement environment promotion without making tests harder to read.",
+  "testerHint": "Start with the smallest correct approach, then add negative cases, edge cases and maintainability checks.",
+  "testerSolution": "Use a clear separation of test intent, reusable actions, configuration, test data, evidence and execution. The exact folders can vary; the responsibilities should not.",
+  "interview": [
+    "Where does environment promotion belong in a framework?",
+    "What trade-off would you make?",
+    "How would you test the framework itself?",
+    "How would this behave in parallel CI?"
+  ],
+  "mistakes": [
+    "Memorizing syntax without understanding the testing goal",
+    "Checking only the happy path",
+    "Hard-coding environment-specific values",
+    "Ignoring failure evidence and cleanup"
+  ],
+  "remember": "A framework is successful when adding or changing tests becomes cheaper, safer and easier to diagnose.",
+  "next": "Next, apply this idea in a realistic tester scenario."
+},
+{
+  "id": 525,
+  "title": "Quality gates",
+  "subtitle": "Define what blocks a release and what is informational",
+  "duration": "20 min",
+  "emoji": "🚦",
+  "analogy": "A framework is a factory: Quality gates is one part of the production line. If responsibilities are mixed together, every change creates a ripple effect.",
+  "simple": "Quality gates is a framework-engineering concern that helps automation stay maintainable as the suite and team grow.",
+  "whyTester": [
+    "Scale suites without multiplying maintenance cost",
+    "Make failures diagnosable",
+    "Support multiple environments and execution modes",
+    "Give senior interview answers based on engineering trade-offs"
+  ],
+  "visual": [
+    {
+      "label": "Concept",
+      "value": "Quality",
+      "detail": "core idea"
+    },
+    {
+      "label": "Tester",
+      "value": "Validate",
+      "detail": "expected behavior"
+    },
+    {
+      "label": "Evidence",
+      "value": "Result",
+      "detail": "proof of outcome"
+    },
+    {
+      "label": "Interview",
+      "value": "Explain",
+      "detail": "reasoning + trade-offs"
+    }
+  ],
+  "code": "class TestContext:\n    def __init__(self, config, client, reporter):\n        self.config = config\n        self.client = client\n        self.reporter = reporter\n\ndef test_business_flow(context):\n    result = context.client.run()\n    assert result.ok",
+  "codeExplain": [
+    {
+      "line": "class TestContext:",
+      "meaning": "Understand this step as part of the quality gates workflow."
+    },
+    {
+      "line": "    def __init__(self, config, client, reporter):",
+      "meaning": "Understand this step as part of the quality gates workflow."
+    },
+    {
+      "line": "        self.config = config",
+      "meaning": "Understand this step as part of the quality gates workflow."
+    },
+    {
+      "line": "        self.client = client",
+      "meaning": "Understand this step as part of the quality gates workflow."
+    },
+    {
+      "line": "        self.reporter = reporter",
+      "meaning": "Understand this step as part of the quality gates workflow."
+    }
+  ],
+  "testerProblem": "Your automation suite is growing quickly. Explain how you would implement quality gates without making tests harder to read.",
+  "testerHint": "Start with the smallest correct approach, then add negative cases, edge cases and maintainability checks.",
+  "testerSolution": "Use a clear separation of test intent, reusable actions, configuration, test data, evidence and execution. The exact folders can vary; the responsibilities should not.",
+  "interview": [
+    "Where does quality gates belong in a framework?",
+    "What trade-off would you make?",
+    "How would you test the framework itself?",
+    "How would this behave in parallel CI?"
+  ],
+  "mistakes": [
+    "Memorizing syntax without understanding the testing goal",
+    "Checking only the happy path",
+    "Hard-coding environment-specific values",
+    "Ignoring failure evidence and cleanup"
+  ],
+  "remember": "A framework is successful when adding or changing tests becomes cheaper, safer and easier to diagnose.",
+  "next": "Next, apply this idea in a realistic tester scenario."
+},
+{
+  "id": 526,
+  "title": "Code review for automation",
+  "subtitle": "Review correctness, readability, reliability and maintenance cost",
+  "duration": "20 min",
+  "emoji": "👀",
+  "analogy": "A framework is a factory: Code review for automation is one part of the production line. If responsibilities are mixed together, every change creates a ripple effect.",
+  "simple": "Code review for automation is a framework-engineering concern that helps automation stay maintainable as the suite and team grow.",
+  "whyTester": [
+    "Scale suites without multiplying maintenance cost",
+    "Make failures diagnosable",
+    "Support multiple environments and execution modes",
+    "Give senior interview answers based on engineering trade-offs"
+  ],
+  "visual": [
+    {
+      "label": "Concept",
+      "value": "Code",
+      "detail": "core idea"
+    },
+    {
+      "label": "Tester",
+      "value": "Validate",
+      "detail": "expected behavior"
+    },
+    {
+      "label": "Evidence",
+      "value": "Result",
+      "detail": "proof of outcome"
+    },
+    {
+      "label": "Interview",
+      "value": "Explain",
+      "detail": "reasoning + trade-offs"
+    }
+  ],
+  "code": "class TestContext:\n    def __init__(self, config, client, reporter):\n        self.config = config\n        self.client = client\n        self.reporter = reporter\n\ndef test_business_flow(context):\n    result = context.client.run()\n    assert result.ok",
+  "codeExplain": [
+    {
+      "line": "class TestContext:",
+      "meaning": "Understand this step as part of the code review for automation workflow."
+    },
+    {
+      "line": "    def __init__(self, config, client, reporter):",
+      "meaning": "Understand this step as part of the code review for automation workflow."
+    },
+    {
+      "line": "        self.config = config",
+      "meaning": "Understand this step as part of the code review for automation workflow."
+    },
+    {
+      "line": "        self.client = client",
+      "meaning": "Understand this step as part of the code review for automation workflow."
+    },
+    {
+      "line": "        self.reporter = reporter",
+      "meaning": "Understand this step as part of the code review for automation workflow."
+    }
+  ],
+  "testerProblem": "Your automation suite is growing quickly. Explain how you would implement code review for automation without making tests harder to read.",
+  "testerHint": "Start with the smallest correct approach, then add negative cases, edge cases and maintainability checks.",
+  "testerSolution": "Use a clear separation of test intent, reusable actions, configuration, test data, evidence and execution. The exact folders can vary; the responsibilities should not.",
+  "interview": [
+    "Where does code review for automation belong in a framework?",
+    "What trade-off would you make?",
+    "How would you test the framework itself?",
+    "How would this behave in parallel CI?"
+  ],
+  "mistakes": [
+    "Memorizing syntax without understanding the testing goal",
+    "Checking only the happy path",
+    "Hard-coding environment-specific values",
+    "Ignoring failure evidence and cleanup"
+  ],
+  "remember": "A framework is successful when adding or changing tests becomes cheaper, safer and easier to diagnose.",
+  "next": "Next, apply this idea in a realistic tester scenario."
+},
+{
+  "id": 527,
+  "title": "Framework observability",
+  "subtitle": "Measure duration, flakiness, failure clusters and trends",
+  "duration": "20 min",
+  "emoji": "📈",
+  "analogy": "A framework is a factory: Framework observability is one part of the production line. If responsibilities are mixed together, every change creates a ripple effect.",
+  "simple": "Framework observability is a framework-engineering concern that helps automation stay maintainable as the suite and team grow.",
+  "whyTester": [
+    "Scale suites without multiplying maintenance cost",
+    "Make failures diagnosable",
+    "Support multiple environments and execution modes",
+    "Give senior interview answers based on engineering trade-offs"
+  ],
+  "visual": [
+    {
+      "label": "Concept",
+      "value": "Framework",
+      "detail": "core idea"
+    },
+    {
+      "label": "Tester",
+      "value": "Validate",
+      "detail": "expected behavior"
+    },
+    {
+      "label": "Evidence",
+      "value": "Result",
+      "detail": "proof of outcome"
+    },
+    {
+      "label": "Interview",
+      "value": "Explain",
+      "detail": "reasoning + trade-offs"
+    }
+  ],
+  "code": "class TestContext:\n    def __init__(self, config, client, reporter):\n        self.config = config\n        self.client = client\n        self.reporter = reporter\n\ndef test_business_flow(context):\n    result = context.client.run()\n    assert result.ok",
+  "codeExplain": [
+    {
+      "line": "class TestContext:",
+      "meaning": "Understand this step as part of the framework observability workflow."
+    },
+    {
+      "line": "    def __init__(self, config, client, reporter):",
+      "meaning": "Understand this step as part of the framework observability workflow."
+    },
+    {
+      "line": "        self.config = config",
+      "meaning": "Understand this step as part of the framework observability workflow."
+    },
+    {
+      "line": "        self.client = client",
+      "meaning": "Understand this step as part of the framework observability workflow."
+    },
+    {
+      "line": "        self.reporter = reporter",
+      "meaning": "Understand this step as part of the framework observability workflow."
+    }
+  ],
+  "testerProblem": "Your automation suite is growing quickly. Explain how you would implement framework observability without making tests harder to read.",
+  "testerHint": "Start with the smallest correct approach, then add negative cases, edge cases and maintainability checks.",
+  "testerSolution": "Use a clear separation of test intent, reusable actions, configuration, test data, evidence and execution. The exact folders can vary; the responsibilities should not.",
+  "interview": [
+    "Where does framework observability belong in a framework?",
+    "What trade-off would you make?",
+    "How would you test the framework itself?",
+    "How would this behave in parallel CI?"
+  ],
+  "mistakes": [
+    "Memorizing syntax without understanding the testing goal",
+    "Checking only the happy path",
+    "Hard-coding environment-specific values",
+    "Ignoring failure evidence and cleanup"
+  ],
+  "remember": "A framework is successful when adding or changing tests becomes cheaper, safer and easier to diagnose.",
+  "next": "Next, apply this idea in a realistic tester scenario."
+},
+{
+  "id": 528,
+  "title": "Plugin architecture",
+  "subtitle": "Add tools without rewriting the framework core",
+  "duration": "20 min",
+  "emoji": "🧩",
+  "analogy": "A framework is a factory: Plugin architecture is one part of the production line. If responsibilities are mixed together, every change creates a ripple effect.",
+  "simple": "Plugin architecture is a framework-engineering concern that helps automation stay maintainable as the suite and team grow.",
+  "whyTester": [
+    "Scale suites without multiplying maintenance cost",
+    "Make failures diagnosable",
+    "Support multiple environments and execution modes",
+    "Give senior interview answers based on engineering trade-offs"
+  ],
+  "visual": [
+    {
+      "label": "Concept",
+      "value": "Plugin",
+      "detail": "core idea"
+    },
+    {
+      "label": "Tester",
+      "value": "Validate",
+      "detail": "expected behavior"
+    },
+    {
+      "label": "Evidence",
+      "value": "Result",
+      "detail": "proof of outcome"
+    },
+    {
+      "label": "Interview",
+      "value": "Explain",
+      "detail": "reasoning + trade-offs"
+    }
+  ],
+  "code": "class TestContext:\n    def __init__(self, config, client, reporter):\n        self.config = config\n        self.client = client\n        self.reporter = reporter\n\ndef test_business_flow(context):\n    result = context.client.run()\n    assert result.ok",
+  "codeExplain": [
+    {
+      "line": "class TestContext:",
+      "meaning": "Understand this step as part of the plugin architecture workflow."
+    },
+    {
+      "line": "    def __init__(self, config, client, reporter):",
+      "meaning": "Understand this step as part of the plugin architecture workflow."
+    },
+    {
+      "line": "        self.config = config",
+      "meaning": "Understand this step as part of the plugin architecture workflow."
+    },
+    {
+      "line": "        self.client = client",
+      "meaning": "Understand this step as part of the plugin architecture workflow."
+    },
+    {
+      "line": "        self.reporter = reporter",
+      "meaning": "Understand this step as part of the plugin architecture workflow."
+    }
+  ],
+  "testerProblem": "Your automation suite is growing quickly. Explain how you would implement plugin architecture without making tests harder to read.",
+  "testerHint": "Start with the smallest correct approach, then add negative cases, edge cases and maintainability checks.",
+  "testerSolution": "Use a clear separation of test intent, reusable actions, configuration, test data, evidence and execution. The exact folders can vary; the responsibilities should not.",
+  "interview": [
+    "Where does plugin architecture belong in a framework?",
+    "What trade-off would you make?",
+    "How would you test the framework itself?",
+    "How would this behave in parallel CI?"
+  ],
+  "mistakes": [
+    "Memorizing syntax without understanding the testing goal",
+    "Checking only the happy path",
+    "Hard-coding environment-specific values",
+    "Ignoring failure evidence and cleanup"
+  ],
+  "remember": "A framework is successful when adding or changing tests becomes cheaper, safer and easier to diagnose.",
+  "next": "Next, apply this idea in a realistic tester scenario."
+},
+{
+  "id": 529,
+  "title": "Multi-language framework strategy",
+  "subtitle": "Keep testing principles stable while supporting Python and Java",
+  "duration": "20 min",
+  "emoji": "☕",
+  "analogy": "A framework is a factory: Multi-language framework strategy is one part of the production line. If responsibilities are mixed together, every change creates a ripple effect.",
+  "simple": "Multi-language framework strategy is a framework-engineering concern that helps automation stay maintainable as the suite and team grow.",
+  "whyTester": [
+    "Scale suites without multiplying maintenance cost",
+    "Make failures diagnosable",
+    "Support multiple environments and execution modes",
+    "Give senior interview answers based on engineering trade-offs"
+  ],
+  "visual": [
+    {
+      "label": "Concept",
+      "value": "Multi-language",
+      "detail": "core idea"
+    },
+    {
+      "label": "Tester",
+      "value": "Validate",
+      "detail": "expected behavior"
+    },
+    {
+      "label": "Evidence",
+      "value": "Result",
+      "detail": "proof of outcome"
+    },
+    {
+      "label": "Interview",
+      "value": "Explain",
+      "detail": "reasoning + trade-offs"
+    }
+  ],
+  "code": "class TestContext:\n    def __init__(self, config, client, reporter):\n        self.config = config\n        self.client = client\n        self.reporter = reporter\n\ndef test_business_flow(context):\n    result = context.client.run()\n    assert result.ok",
+  "codeExplain": [
+    {
+      "line": "class TestContext:",
+      "meaning": "Understand this step as part of the multi-language framework strategy workflow."
+    },
+    {
+      "line": "    def __init__(self, config, client, reporter):",
+      "meaning": "Understand this step as part of the multi-language framework strategy workflow."
+    },
+    {
+      "line": "        self.config = config",
+      "meaning": "Understand this step as part of the multi-language framework strategy workflow."
+    },
+    {
+      "line": "        self.client = client",
+      "meaning": "Understand this step as part of the multi-language framework strategy workflow."
+    },
+    {
+      "line": "        self.reporter = reporter",
+      "meaning": "Understand this step as part of the multi-language framework strategy workflow."
+    }
+  ],
+  "testerProblem": "Your automation suite is growing quickly. Explain how you would implement multi-language framework strategy without making tests harder to read.",
+  "testerHint": "Start with the smallest correct approach, then add negative cases, edge cases and maintainability checks.",
+  "testerSolution": "Use a clear separation of test intent, reusable actions, configuration, test data, evidence and execution. The exact folders can vary; the responsibilities should not.",
+  "interview": [
+    "Where does multi-language framework strategy belong in a framework?",
+    "What trade-off would you make?",
+    "How would you test the framework itself?",
+    "How would this behave in parallel CI?"
+  ],
+  "mistakes": [
+    "Memorizing syntax without understanding the testing goal",
+    "Checking only the happy path",
+    "Hard-coding environment-specific values",
+    "Ignoring failure evidence and cleanup"
+  ],
+  "remember": "A framework is successful when adding or changing tests becomes cheaper, safer and easier to diagnose.",
+  "next": "Next, apply this idea in a realistic tester scenario."
+},
+{
+  "id": 530,
+  "title": "Framework security",
+  "subtitle": "Protect secrets, permissions, dependencies and artifacts",
+  "duration": "20 min",
+  "emoji": "🛡️",
+  "analogy": "A framework is a factory: Framework security is one part of the production line. If responsibilities are mixed together, every change creates a ripple effect.",
+  "simple": "Framework security is a framework-engineering concern that helps automation stay maintainable as the suite and team grow.",
+  "whyTester": [
+    "Scale suites without multiplying maintenance cost",
+    "Make failures diagnosable",
+    "Support multiple environments and execution modes",
+    "Give senior interview answers based on engineering trade-offs"
+  ],
+  "visual": [
+    {
+      "label": "Concept",
+      "value": "Framework",
+      "detail": "core idea"
+    },
+    {
+      "label": "Tester",
+      "value": "Validate",
+      "detail": "expected behavior"
+    },
+    {
+      "label": "Evidence",
+      "value": "Result",
+      "detail": "proof of outcome"
+    },
+    {
+      "label": "Interview",
+      "value": "Explain",
+      "detail": "reasoning + trade-offs"
+    }
+  ],
+  "code": "class TestContext:\n    def __init__(self, config, client, reporter):\n        self.config = config\n        self.client = client\n        self.reporter = reporter\n\ndef test_business_flow(context):\n    result = context.client.run()\n    assert result.ok",
+  "codeExplain": [
+    {
+      "line": "class TestContext:",
+      "meaning": "Understand this step as part of the framework security workflow."
+    },
+    {
+      "line": "    def __init__(self, config, client, reporter):",
+      "meaning": "Understand this step as part of the framework security workflow."
+    },
+    {
+      "line": "        self.config = config",
+      "meaning": "Understand this step as part of the framework security workflow."
+    },
+    {
+      "line": "        self.client = client",
+      "meaning": "Understand this step as part of the framework security workflow."
+    },
+    {
+      "line": "        self.reporter = reporter",
+      "meaning": "Understand this step as part of the framework security workflow."
+    }
+  ],
+  "testerProblem": "Your automation suite is growing quickly. Explain how you would implement framework security without making tests harder to read.",
+  "testerHint": "Start with the smallest correct approach, then add negative cases, edge cases and maintainability checks.",
+  "testerSolution": "Use a clear separation of test intent, reusable actions, configuration, test data, evidence and execution. The exact folders can vary; the responsibilities should not.",
+  "interview": [
+    "Where does framework security belong in a framework?",
+    "What trade-off would you make?",
+    "How would you test the framework itself?",
+    "How would this behave in parallel CI?"
+  ],
+  "mistakes": [
+    "Memorizing syntax without understanding the testing goal",
+    "Checking only the happy path",
+    "Hard-coding environment-specific values",
+    "Ignoring failure evidence and cleanup"
+  ],
+  "remember": "A framework is successful when adding or changing tests becomes cheaper, safer and easier to diagnose.",
+  "next": "Next, apply this idea in a realistic tester scenario."
+},
+{
+  "id": 531,
+  "title": "Framework performance",
+  "subtitle": "Reduce suite runtime without sacrificing signal",
+  "duration": "20 min",
+  "emoji": "🏎️",
+  "analogy": "A framework is a factory: Framework performance is one part of the production line. If responsibilities are mixed together, every change creates a ripple effect.",
+  "simple": "Framework performance is a framework-engineering concern that helps automation stay maintainable as the suite and team grow.",
+  "whyTester": [
+    "Scale suites without multiplying maintenance cost",
+    "Make failures diagnosable",
+    "Support multiple environments and execution modes",
+    "Give senior interview answers based on engineering trade-offs"
+  ],
+  "visual": [
+    {
+      "label": "Concept",
+      "value": "Framework",
+      "detail": "core idea"
+    },
+    {
+      "label": "Tester",
+      "value": "Validate",
+      "detail": "expected behavior"
+    },
+    {
+      "label": "Evidence",
+      "value": "Result",
+      "detail": "proof of outcome"
+    },
+    {
+      "label": "Interview",
+      "value": "Explain",
+      "detail": "reasoning + trade-offs"
+    }
+  ],
+  "code": "class TestContext:\n    def __init__(self, config, client, reporter):\n        self.config = config\n        self.client = client\n        self.reporter = reporter\n\ndef test_business_flow(context):\n    result = context.client.run()\n    assert result.ok",
+  "codeExplain": [
+    {
+      "line": "class TestContext:",
+      "meaning": "Understand this step as part of the framework performance workflow."
+    },
+    {
+      "line": "    def __init__(self, config, client, reporter):",
+      "meaning": "Understand this step as part of the framework performance workflow."
+    },
+    {
+      "line": "        self.config = config",
+      "meaning": "Understand this step as part of the framework performance workflow."
+    },
+    {
+      "line": "        self.client = client",
+      "meaning": "Understand this step as part of the framework performance workflow."
+    },
+    {
+      "line": "        self.reporter = reporter",
+      "meaning": "Understand this step as part of the framework performance workflow."
+    }
+  ],
+  "testerProblem": "Your automation suite is growing quickly. Explain how you would implement framework performance without making tests harder to read.",
+  "testerHint": "Start with the smallest correct approach, then add negative cases, edge cases and maintainability checks.",
+  "testerSolution": "Use a clear separation of test intent, reusable actions, configuration, test data, evidence and execution. The exact folders can vary; the responsibilities should not.",
+  "interview": [
+    "Where does framework performance belong in a framework?",
+    "What trade-off would you make?",
+    "How would you test the framework itself?",
+    "How would this behave in parallel CI?"
+  ],
+  "mistakes": [
+    "Memorizing syntax without understanding the testing goal",
+    "Checking only the happy path",
+    "Hard-coding environment-specific values",
+    "Ignoring failure evidence and cleanup"
+  ],
+  "remember": "A framework is successful when adding or changing tests becomes cheaper, safer and easier to diagnose.",
+  "next": "Next, apply this idea in a realistic tester scenario."
+},
+{
+  "id": 532,
+  "title": "Framework migration",
+  "subtitle": "Upgrade tools while controlling regression risk",
+  "duration": "20 min",
+  "emoji": "🔄",
+  "analogy": "A framework is a factory: Framework migration is one part of the production line. If responsibilities are mixed together, every change creates a ripple effect.",
+  "simple": "Framework migration is a framework-engineering concern that helps automation stay maintainable as the suite and team grow.",
+  "whyTester": [
+    "Scale suites without multiplying maintenance cost",
+    "Make failures diagnosable",
+    "Support multiple environments and execution modes",
+    "Give senior interview answers based on engineering trade-offs"
+  ],
+  "visual": [
+    {
+      "label": "Concept",
+      "value": "Framework",
+      "detail": "core idea"
+    },
+    {
+      "label": "Tester",
+      "value": "Validate",
+      "detail": "expected behavior"
+    },
+    {
+      "label": "Evidence",
+      "value": "Result",
+      "detail": "proof of outcome"
+    },
+    {
+      "label": "Interview",
+      "value": "Explain",
+      "detail": "reasoning + trade-offs"
+    }
+  ],
+  "code": "class TestContext:\n    def __init__(self, config, client, reporter):\n        self.config = config\n        self.client = client\n        self.reporter = reporter\n\ndef test_business_flow(context):\n    result = context.client.run()\n    assert result.ok",
+  "codeExplain": [
+    {
+      "line": "class TestContext:",
+      "meaning": "Understand this step as part of the framework migration workflow."
+    },
+    {
+      "line": "    def __init__(self, config, client, reporter):",
+      "meaning": "Understand this step as part of the framework migration workflow."
+    },
+    {
+      "line": "        self.config = config",
+      "meaning": "Understand this step as part of the framework migration workflow."
+    },
+    {
+      "line": "        self.client = client",
+      "meaning": "Understand this step as part of the framework migration workflow."
+    },
+    {
+      "line": "        self.reporter = reporter",
+      "meaning": "Understand this step as part of the framework migration workflow."
+    }
+  ],
+  "testerProblem": "Your automation suite is growing quickly. Explain how you would implement framework migration without making tests harder to read.",
+  "testerHint": "Start with the smallest correct approach, then add negative cases, edge cases and maintainability checks.",
+  "testerSolution": "Use a clear separation of test intent, reusable actions, configuration, test data, evidence and execution. The exact folders can vary; the responsibilities should not.",
+  "interview": [
+    "Where does framework migration belong in a framework?",
+    "What trade-off would you make?",
+    "How would you test the framework itself?",
+    "How would this behave in parallel CI?"
+  ],
+  "mistakes": [
+    "Memorizing syntax without understanding the testing goal",
+    "Checking only the happy path",
+    "Hard-coding environment-specific values",
+    "Ignoring failure evidence and cleanup"
+  ],
+  "remember": "A framework is successful when adding or changing tests becomes cheaper, safer and easier to diagnose.",
+  "next": "Next, apply this idea in a realistic tester scenario."
+},
+{
+  "id": 533,
+  "title": "Framework capstone",
+  "subtitle": "Design an enterprise-ready automation platform from requirements",
+  "duration": "20 min",
+  "emoji": "🏢",
+  "analogy": "A framework is a factory: Framework capstone is one part of the production line. If responsibilities are mixed together, every change creates a ripple effect.",
+  "simple": "Framework capstone is a framework-engineering concern that helps automation stay maintainable as the suite and team grow.",
+  "whyTester": [
+    "Scale suites without multiplying maintenance cost",
+    "Make failures diagnosable",
+    "Support multiple environments and execution modes",
+    "Give senior interview answers based on engineering trade-offs"
+  ],
+  "visual": [
+    {
+      "label": "Concept",
+      "value": "Framework",
+      "detail": "core idea"
+    },
+    {
+      "label": "Tester",
+      "value": "Validate",
+      "detail": "expected behavior"
+    },
+    {
+      "label": "Evidence",
+      "value": "Result",
+      "detail": "proof of outcome"
+    },
+    {
+      "label": "Interview",
+      "value": "Explain",
+      "detail": "reasoning + trade-offs"
+    }
+  ],
+  "code": "class TestContext:\n    def __init__(self, config, client, reporter):\n        self.config = config\n        self.client = client\n        self.reporter = reporter\n\ndef test_business_flow(context):\n    result = context.client.run()\n    assert result.ok",
+  "codeExplain": [
+    {
+      "line": "class TestContext:",
+      "meaning": "Understand this step as part of the framework capstone workflow."
+    },
+    {
+      "line": "    def __init__(self, config, client, reporter):",
+      "meaning": "Understand this step as part of the framework capstone workflow."
+    },
+    {
+      "line": "        self.config = config",
+      "meaning": "Understand this step as part of the framework capstone workflow."
+    },
+    {
+      "line": "        self.client = client",
+      "meaning": "Understand this step as part of the framework capstone workflow."
+    },
+    {
+      "line": "        self.reporter = reporter",
+      "meaning": "Understand this step as part of the framework capstone workflow."
+    }
+  ],
+  "testerProblem": "Your automation suite is growing quickly. Explain how you would implement framework capstone without making tests harder to read.",
+  "testerHint": "Start with the smallest correct approach, then add negative cases, edge cases and maintainability checks.",
+  "testerSolution": "Use a clear separation of test intent, reusable actions, configuration, test data, evidence and execution. The exact folders can vary; the responsibilities should not.",
+  "interview": [
+    "Where does framework capstone belong in a framework?",
+    "What trade-off would you make?",
+    "How would you test the framework itself?",
+    "How would this behave in parallel CI?"
+  ],
+  "mistakes": [
+    "Memorizing syntax without understanding the testing goal",
+    "Checking only the happy path",
+    "Hard-coding environment-specific values",
+    "Ignoring failure evidence and cleanup"
+  ],
+  "remember": "A framework is successful when adding or changing tests becomes cheaper, safer and easier to diagnose.",
+  "next": "Next, apply this idea in a realistic tester scenario."
+}
 ];

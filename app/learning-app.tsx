@@ -7,6 +7,7 @@ import { pythonSystemDesignLessons } from "../src/data/python-system-design-less
 import { pytestLessons } from "../src/data/pytest-lessons";
 import { apiLessons } from "../src/data/api-lessons";
 import { playwrightLessons } from "../src/data/playwright-lessons";
+import { webAutomationLessons } from "../src/data/web-automation-lessons";
 import { frameworkLessons } from "../src/data/framework-lessons";
 import { sqlLessons } from "../src/data/sql-lessons";
 import { devtoolsLessons } from "../src/data/devtools-lessons";
@@ -15,7 +16,7 @@ import { assessmentQuestions, interviewPrompts } from "../src/data/assessment-da
 import MockInterviewCenter from "./mock-interview-center";
 
 type View = "path" | "automation" | "studio" | "assessment";
-type Track = "python" | "pytest" | "api" | "playwright" | "framework" | "sql" | "devtools" | "interview";
+type Track = "python" | "pytest" | "api" | "web-automation" | "playwright" | "framework" | "sql" | "devtools" | "interview";
 
 type Lesson = {
   id: number;
@@ -42,7 +43,8 @@ const PROGRESS_KEYS: Record<Track, string> = {
   python: "qualivra-python-progress-v4",
   pytest: "qualivra-pytest-progress-v2",
   api: "qualivra-api-progress-v2",
-  playwright: "qualivra-playwright-progress-v2",
+  "web-automation": "qualivra-web-automation-progress-v1",
+  playwright: "qualivra-playwright-progress-v3",
   framework: "qualivra-framework-progress-v2",
   sql: "qualivra-sql-progress-v2",
   devtools: "qualivra-devtools-progress-v2",
@@ -53,18 +55,30 @@ const LEGACY_PROGRESS_KEYS: Record<Track, string> = {
   python: "testcraft-python-progress-v3",
   pytest: "testcraft-pytest-progress-v1",
   api: "testcraft-api-progress-v1",
-  playwright: "testcraft-playwright-progress-v1",
+  "web-automation": "testcraft-web-automation-progress-v1",
+  playwright: "testcraft-playwright-progress-v2",
   framework: "testcraft-framework-progress-v1",
   sql: "testcraft-sql-progress-v1",
   devtools: "testcraft-devtools-progress-v1",
   interview: "testcraft-interview-progress-v1",
 };
 
+const WEB_AUTOMATION_SECTION_STARTS: Record<number, { title: string; subtitle: string; icon: string }> = {
+  401: { title: "FOUNDATIONS", subtitle: "Browser concepts, DOM and core web testing", icon: "🌐" },
+  409: { title: "WEB ELEMENTS & USER INTERACTIONS", subtitle: "DOM, states, forms, controls, frames and windows", icon: "🧩" },
+  418: { title: "SYNCHRONIZATION & RELIABILITY", subtitle: "Waits, timeouts, assertions, failures and isolation", icon: "⏱️" },
+  425: { title: "TEST DESIGN & REUSABILITY", subtitle: "Page Objects, fixtures, data and cross-browser strategy", icon: "🏗️" },
+  430: { title: "NETWORK, DEBUGGING & ADVANCED TESTING", subtitle: "Network behavior, mocking, flakiness and evidence", icon: "🔬" },
+  438: { title: "PERFORMANCE, SECURITY & QUALITY STRATEGY", subtitle: "Browser performance, security, accessibility and test layers", icon: "🛡️" },
+  445: { title: "CI/CD & REAL-WORLD AUTOMATION", subtitle: "Pipelines, suite strategy, maintainability and architecture", icon: "🚀" },
+};
+
 const TRACKS: { id: Track; label: string; short: string; icon: string; description: string }[] = [
   { id: "python", label: "Python for Testers", short: "Python", icon: "🐍", description: "Start from zero and build coding confidence." },
   { id: "pytest", label: "pytest for Testers", short: "pytest", icon: "🧪", description: "Turn Python into real automated tests." },
   { id: "api", label: "API Automation", short: "API", icon: "🔌", description: "Test services, contracts, data and business rules." },
-  { id: "playwright", label: "Web Automation", short: "Web", icon: "🌐", description: "Automate real browser journeys." },
+  { id: "web-automation", label: "Web Automation", short: "Web", icon: "🌐", description: "Master tool-neutral browser automation: DOM, locators, actions, synchronization, validation, reliability and real-world UI test design." },
+  { id: "playwright", label: "Playwright", short: "Playwright", icon: "🎭", description: "Master Playwright as a broader automation framework for browser, API, network, authentication and scalable test execution." },
   { id: "framework", label: "Automation Framework", short: "Framework", icon: "🏗️", description: "Design maintainable automation systems." },
   { id: "sql", label: "SQL for Testers", short: "SQL", icon: "🗄️", description: "Validate backend data and investigate defects." },
   { id: "devtools", label: "Git, Linux & CI/CD", short: "DevTools", icon: "🛠️", description: "Learn the tools around automation engineering." },
@@ -75,6 +89,7 @@ const LESSONS: Record<Track, Lesson[]> = {
   python: [...pythonLessons, ...pythonSystemDesignLessons] as Lesson[],
   pytest: pytestLessons as Lesson[],
   api: apiLessons as Lesson[],
+  "web-automation": webAutomationLessons as Lesson[],
   playwright: playwrightLessons as Lesson[],
   framework: frameworkLessons as Lesson[],
   sql: sqlLessons as Lesson[],
@@ -86,7 +101,8 @@ const FIRST_LESSON: Record<Track, number> = {
   python: 101,
   pytest: 201,
   api: 301,
-  playwright: 401,
+  "web-automation": 401,
+  playwright: 901,
   framework: 501,
   sql: 601,
   devtools: 701,
@@ -102,7 +118,7 @@ export default function LearningApp() {
   const [track, setTrack] = useState<Track>("python");
   const [activeId, setActiveId] = useState(FIRST_LESSON.python);
   const [completedByTrack, setCompletedByTrack] = useState<Record<Track, number[]>>({
-    python: [], pytest: [], api: [], playwright: [], framework: [], sql: [], devtools: [], interview: [],
+    python: [], pytest: [], api: [], "web-automation": [], playwright: [], framework: [], sql: [], devtools: [], interview: [],
   });
   const [answer, setAnswer] = useState("");
   const [showSolution, setShowSolution] = useState(false);
@@ -126,7 +142,7 @@ export default function LearningApp() {
   useEffect(() => {
     try {
       const next: Record<Track, number[]> = {
-        python: [], pytest: [], api: [], playwright: [], framework: [], sql: [], devtools: [], interview: [],
+        python: [], pytest: [], api: [], "web-automation": [], playwright: [], framework: [], sql: [], devtools: [], interview: [],
       };
 
       (Object.keys(PROGRESS_KEYS) as Track[]).forEach((key) => {
@@ -150,9 +166,13 @@ export default function LearningApp() {
 
   useEffect(() => {
     if (!loaded) return;
-    (Object.keys(PROGRESS_KEYS) as Track[]).forEach((key) => {
-      localStorage.setItem(PROGRESS_KEYS[key], JSON.stringify(completedByTrack[key]));
-    });
+    try {
+      (Object.keys(PROGRESS_KEYS) as Track[]).forEach((key) => {
+        localStorage.setItem(PROGRESS_KEYS[key], JSON.stringify(completedByTrack[key]));
+      });
+    } catch {
+      // Progress is session-only when browser storage is unavailable or full.
+    }
   }, [completedByTrack, loaded]);
 
   useEffect(() => {
@@ -216,9 +236,9 @@ export default function LearningApp() {
   return (
     <div className="app-shell">
       <header className="topbar">
-        <button className="brand brand-button" onClick={() => setView("path")} aria-label="Go to Qualivra learning path">
+        <button className="brand brand-button" onClick={() => setView("path")} aria-label="Go to Qualivra-Automation learning path">
           <span className="brand-mark">Q</span>
-          <span>Qualivra</span>
+          <span>Qualivra-Automation</span>
         </button>
 
         <div className="topbar-right">
@@ -273,6 +293,15 @@ export default function LearningApp() {
                       </div>
                     </div>
                   )}
+                  {track === "web-automation" && WEB_AUTOMATION_SECTION_STARTS[lesson.id] && (
+                    <div className="lesson-section-divider">
+                      <span>{WEB_AUTOMATION_SECTION_STARTS[lesson.id].icon}</span>
+                      <div>
+                        <strong>{WEB_AUTOMATION_SECTION_STARTS[lesson.id].title}</strong>
+                        <small>{WEB_AUTOMATION_SECTION_STARTS[lesson.id].subtitle}</small>
+                      </div>
+                    </div>
+                  )}
                   <button className={`python-nav-item ${active.id === lesson.id ? "active" : ""}`} onClick={() => openLesson(lesson.id)}>
                     <span className="lesson-number">{currentCompleted.includes(lesson.id) ? "✓" : index + 1}</span>
                     <span><strong>{lesson.title}</strong><small>{lesson.duration}</small></span>
@@ -292,7 +321,7 @@ export default function LearningApp() {
 
             <div className="hero-heading">
               <span className="topic-emoji">{active.emoji}</span>
-              <div><div className="pill">{currentTrack.short.toUpperCase()} · {currentIndex + 1} OF {lessons.length}</div><h1>{active.title}</h1><p className="subtitle">{active.subtitle}</p></div>
+              <div><div className="pill">{track === "web-automation" ? `WEB · TOOL-NEUTRAL · ${currentIndex + 1} OF ${lessons.length}` : `${currentTrack.short.toUpperCase()} · ${currentIndex + 1} OF ${lessons.length}`}</div><h1>{active.title}</h1><p className="subtitle">{active.subtitle}</p></div>
             </div>
 
             <div className="lesson-progress"><span style={{ width: `${((currentIndex + 1) / lessons.length) * 100}%` }} /></div>
@@ -319,7 +348,7 @@ export default function LearningApp() {
 
             <section className="learn-block code-section">
               <div className="section-kicker">STEP 4 · READ REAL TESTER CODE</div>
-              <div className="code-header"><span>{track === "sql" ? "SQL" : "Python"}</span><span>Understand the story before memorizing syntax.</span></div>
+              <div className="code-header"><span>{getCodeLabel(track)}</span><span>Understand the story before memorizing syntax.</span></div>
               <pre className="code-block"><code>{active.code}</code></pre>
               <div className="line-explain">{active.codeExplain.map((item) => <div key={item.line}><code>{item.line}</code><p>{item.meaning}</p></div>)}</div>
             </section>
@@ -364,7 +393,7 @@ export default function LearningApp() {
       </>}
       {view === "studio" && <LessonStudio />}
 
-      <p className="footnote">Qualivra · QA Automation Academy · Progress is saved in this browser</p>
+      <p className="footnote">Qualivra-Automation · QA Automation Academy · Progress is saved in this browser</p>
       {notice && <div className="toast" role="status">{notice}</div>}
     </div>
   );
@@ -385,7 +414,7 @@ function LearningPath({ progress, completed, openTrack, openLesson }: { progress
           <button className="language-card selected" onClick={() => openTrack("python")}>
             <span>🐍</span><strong>Python</strong><small>Active · beginner → advanced</small><b>Start learning →</b>
           </button>
-          <button className="language-card future" onClick={() => alert("Java is the next language track planned for Qualivra.")}>
+          <button className="language-card future" onClick={() => alert("Java is the next language track planned for Qualivra-Automation.")}>
             <span>☕</span><strong>Java</strong><small>Coming next · same concepts, Java syntax</small><b>See planned track →</b>
           </button>
         </div>
@@ -395,7 +424,7 @@ function LearningPath({ progress, completed, openTrack, openLesson }: { progress
         <div className="hero-copy">
           <div className="eyebrow">YOUR QA AUTOMATION JOURNEY</div>
           <h1>From zero coding knowledge to automation tester.</h1>
-          <p>Qualivra teaches one idea at a time. Understand the concept, see it from a tester's point of view, solve a small problem, and learn how to explain it in an interview.</p>
+          <p>Qualivra-Automation teaches one idea at a time. Understand the concept, see it from a tester's point of view, solve a small problem, and learn how to explain it in an interview.</p>
           <div className="hero-actions"><button className="primary big-button" onClick={() => openTrack("python")}>{pythonDone ? "Continue Python" : "Start Python for Testers"} →</button><button className="secondary big-button" onClick={() => openTrack("pytest")}>Preview pytest →</button></div>
           <div className="trust-row"><span>✓ Beginner friendly</span><span>✓ Tester-focused</span><span>✓ Progress saved</span></div>
         </div>
@@ -406,7 +435,7 @@ function LearningPath({ progress, completed, openTrack, openLesson }: { progress
       </section>
 
       <section className="quick-start card">
-        <div><div className="eyebrow">NOT SURE WHERE TO START?</div><h2>Pick one path. Qualivra will guide you.</h2></div>
+        <div><div className="eyebrow">NOT SURE WHERE TO START?</div><h2>Pick one path. Qualivra-Automation will guide you.</h2></div>
         <div className="quick-actions"><button onClick={() => openTrack("python")}><span>🐍</span><strong>I'm new to coding</strong><small>Start with Python basics</small></button><button onClick={() => openTrack("api")}><span>🔌</span><strong>I know some coding</strong><small>Jump into API testing</small></button><button onClick={() => openTrack("interview")}><span>🎯</span><strong>I need interview practice</strong><small>Practice QA automation answers</small></button></div>
       </section>
 
@@ -415,7 +444,8 @@ function LearningPath({ progress, completed, openTrack, openLesson }: { progress
         <div className="roadmap-grid">
           <RoadmapCard icon="🐍" title="Python for Testers" description="Python foundations, automation thinking, OOP, JSON and complete system design from API to distributed execution." status={pythonDone ? `${pythonDone}/${pythonLessons.length} complete` : "Start here"} onClick={() => openTrack("python")} />
           <RoadmapCard icon="🧪" title="pytest for Testers" description="Assertions, fixtures, parametrization, markers, debugging and test organization." status="Next module" onClick={() => openTrack("pytest")} />
-          <RoadmapCard icon="🌐" title="Web Automation" description="Browser automation, selectors, waits, page objects and reliable UI tests." status="Learn next" onClick={() => openTrack("playwright")} />
+          <RoadmapCard icon="🌐" title="Web Automation" description="Tool-neutral browser automation: DOM, locators, waits, actions, validation, reliability and real-world UI test design." status="Learn next" onClick={() => openTrack("web-automation")} />
+          <RoadmapCard icon="🎭" title="Playwright" description="Playwright framework: browser, API, network, authentication, fixtures, CI/CD and scalable test execution." status="Learn next" onClick={() => openTrack("playwright")} />
           <RoadmapCard icon="🔌" title="API Automation" description="HTTP, JSON, validation, negative testing, auth and reusable API checks." status="Learn next" onClick={() => openTrack("api")} />
           <RoadmapCard icon="🏗️" title="Automation Framework" description="Build maintainable test architecture with configuration, fixtures, clients and evidence." status="Advanced" onClick={() => openTrack("framework")} />
           <RoadmapCard icon="🗄️" title="SQL for Testers" description="Validate database state, investigate defects and solve practical SQL problems." status="Backend skill" onClick={() => openTrack("sql")} />
@@ -427,11 +457,26 @@ function LearningPath({ progress, completed, openTrack, openLesson }: { progress
       <section className="interview-banner"><strong>🎯 Interview mindset</strong><span>For every topic, learn three things: <b>what it is</b>, <b>why a tester uses it</b>, and <b>how to explain a real example</b>.</span><button onClick={() => openTrack("interview")}>Open Interview Lab →</button></section>
 
       <section className="path-help card">
-        <div><div className="eyebrow">HOW TO USE QUALIVRA</div><h2>Do not try to finish everything at once.</h2><p>Finish the current lesson, mark it complete, then move to the next topic. You can always return to the Learning Path from the top navigation.</p></div>
+        <div><div className="eyebrow">HOW TO USE QUALIVRA-AUTOMATION</div><h2>Do not try to finish everything at once.</h2><p>Finish the current lesson, mark it complete, then move to the next topic. You can always return to the Learning Path from the top navigation.</p></div>
         <div className="help-steps"><span><b>1</b> Learn</span><span><b>2</b> Practice</span><span><b>3</b> Complete</span><span><b>4</b> Move forward</span></div>
       </section>
     </main>
   );
+}
+
+function getCodeLabel(track: Track) {
+  const labels: Record<Track, string> = {
+    python: "Python",
+    pytest: "Python + pytest",
+    api: "Python API example",
+    "web-automation": "Tool-neutral example",
+    playwright: "Python + Playwright",
+    framework: "Python framework example",
+    sql: "SQL",
+    devtools: "Shell / CI",
+    interview: "Interview example",
+  };
+  return labels[track];
 }
 
 function RoadmapCard({ icon, title, description, status, onClick }: { icon: string; title: string; description: string; status: string; onClick: () => void }) {
@@ -486,5 +531,5 @@ function AssessmentCenter({ answers, setAnswers, submitted, setSubmitted, interv
 }
 
 function LessonStudio() {
-  return <main className="studio-screen"><section className="studio-card card"><div className="eyebrow">LESSON STUDIO</div><h1>Build and review lessons here.</h1><p>This workspace is intentionally separate from the learner experience. It is for authoring, editing and reviewing Qualivra lessons without mixing creator tools into the student's learning path.</p><div className="studio-roadmap"><div><span>01</span><strong>Author</strong><p>Create explanations, examples and exercises.</p></div><div><span>02</span><strong>Review</strong><p>Check clarity, difficulty and interview relevance.</p></div><div><span>03</span><strong>Publish</strong><p>Move a lesson into the learner's path.</p></div></div><div className="studio-placeholder">Lesson authoring controls will be added here next. Learners can ignore this workspace while studying.</div></section></main>;
+  return <main className="studio-screen"><section className="studio-card card"><div className="eyebrow">LESSON STUDIO</div><h1>Build and review lessons here.</h1><p>This workspace is intentionally separate from the learner experience. It is for authoring, editing and reviewing Qualivra-Automation lessons without mixing creator tools into the student's learning path.</p><div className="studio-roadmap"><div><span>01</span><strong>Author</strong><p>Create explanations, examples and exercises.</p></div><div><span>02</span><strong>Review</strong><p>Check clarity, difficulty and interview relevance.</p></div><div><span>03</span><strong>Publish</strong><p>Move a lesson into the learner's path.</p></div></div><div className="studio-placeholder">Lesson authoring controls will be added here next. Learners can ignore this workspace while studying.</div></section></main>;
 }

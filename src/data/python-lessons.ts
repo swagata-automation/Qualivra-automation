@@ -242,5 +242,808 @@ export const pythonLessons: PythonLesson[] = [
     mistakes: ["Confusing JSON text with a Python dictionary", "Using single quotes as if they were valid JSON syntax", "Assuming every API field is always present", "Comparing huge JSON responses blindly when only important fields matter"],
     remember: "API testing often means: send JSON → receive JSON → parse it → validate important fields.",
     next: "You now have the Python foundation needed to move into pytest, API automation and browser automation."
-  }
+  },
+{
+  "id": 129,
+  "title": "Strings for testers",
+  "subtitle": "Manipulate URLs, messages, IDs and test data safely",
+  "duration": "20 min",
+  "emoji": "🔤",
+  "analogy": "Python is a toolbox for testers. Strings for testers is one tool; the important skill is choosing the right tool for the testing problem rather than writing code for its own sake.",
+  "simple": "Strings for testers is a Python concept that helps testers write clearer, safer and more reusable automation code.",
+  "whyTester": [
+    "Write maintainable automation helpers",
+    "Solve QA coding questions",
+    "Read and debug existing test code",
+    "Build confidence before learning larger frameworks"
+  ],
+  "visual": [
+    {
+      "label": "Concept",
+      "value": "Strings",
+      "detail": "core idea"
+    },
+    {
+      "label": "Tester",
+      "value": "Validate",
+      "detail": "expected behavior"
+    },
+    {
+      "label": "Evidence",
+      "value": "Result",
+      "detail": "proof of outcome"
+    },
+    {
+      "label": "Interview",
+      "value": "Explain",
+      "detail": "reasoning + trade-offs"
+    }
+  ],
+  "code": "def validate_order(order):\n    required = [\"id\", \"status\", \"amount\"]\n    return all(key in order for key in required) and order[\"amount\"] > 0\n\nassert validate_order({\"id\": 10, \"status\": \"PAID\", \"amount\": 100}) is True",
+  "codeExplain": [
+    {
+      "line": "def validate_order(order):",
+      "meaning": "Understand this step as part of the strings for testers workflow."
+    },
+    {
+      "line": "    required = [\"id\", \"status\", \"amount\"]",
+      "meaning": "Understand this step as part of the strings for testers workflow."
+    },
+    {
+      "line": "    return all(key in order for key in required) and order[\"amount\"] > 0",
+      "meaning": "Understand this step as part of the strings for testers workflow."
+    },
+    {
+      "line": "assert validate_order({\"id\": 10, \"status\": \"PAID\", \"amount\": 100}) is True",
+      "meaning": "Understand this step as part of the strings for testers workflow."
+    }
+  ],
+  "testerProblem": "Use strings for testers to solve a small QA automation problem. Explain your assumptions and edge cases.",
+  "testerHint": "Start with the smallest correct approach, then add negative cases, edge cases and maintainability checks.",
+  "testerSolution": "Break the problem into small functions, make inputs and outputs clear, add edge cases, and explain time/space complexity when relevant.",
+  "interview": [
+    "How would you explain strings for testers to a beginner?",
+    "How would you test the code?",
+    "What edge cases would you add?",
+    "What is the time and space complexity?"
+  ],
+  "mistakes": [
+    "Memorizing syntax without understanding the testing goal",
+    "Checking only the happy path",
+    "Hard-coding environment-specific values",
+    "Ignoring failure evidence and cleanup"
+  ],
+  "remember": "For Python in testing, clarity beats cleverness: readable code, predictable inputs, useful failures and testable functions matter most.",
+  "next": "Next, apply this idea in a realistic tester scenario."
+},
+{
+  "id": 130,
+  "title": "Lists and tuples",
+  "subtitle": "Work with collections of test values",
+  "duration": "20 min",
+  "emoji": "📋",
+  "analogy": "Python is a toolbox for testers. Lists and tuples is one tool; the important skill is choosing the right tool for the testing problem rather than writing code for its own sake.",
+  "simple": "Lists and tuples is a Python concept that helps testers write clearer, safer and more reusable automation code.",
+  "whyTester": [
+    "Write maintainable automation helpers",
+    "Solve QA coding questions",
+    "Read and debug existing test code",
+    "Build confidence before learning larger frameworks"
+  ],
+  "visual": [
+    {
+      "label": "Concept",
+      "value": "Lists",
+      "detail": "core idea"
+    },
+    {
+      "label": "Tester",
+      "value": "Validate",
+      "detail": "expected behavior"
+    },
+    {
+      "label": "Evidence",
+      "value": "Result",
+      "detail": "proof of outcome"
+    },
+    {
+      "label": "Interview",
+      "value": "Explain",
+      "detail": "reasoning + trade-offs"
+    }
+  ],
+  "code": "def validate_order(order):\n    required = [\"id\", \"status\", \"amount\"]\n    return all(key in order for key in required) and order[\"amount\"] > 0\n\nassert validate_order({\"id\": 10, \"status\": \"PAID\", \"amount\": 100}) is True",
+  "codeExplain": [
+    {
+      "line": "def validate_order(order):",
+      "meaning": "Understand this step as part of the lists and tuples workflow."
+    },
+    {
+      "line": "    required = [\"id\", \"status\", \"amount\"]",
+      "meaning": "Understand this step as part of the lists and tuples workflow."
+    },
+    {
+      "line": "    return all(key in order for key in required) and order[\"amount\"] > 0",
+      "meaning": "Understand this step as part of the lists and tuples workflow."
+    },
+    {
+      "line": "assert validate_order({\"id\": 10, \"status\": \"PAID\", \"amount\": 100}) is True",
+      "meaning": "Understand this step as part of the lists and tuples workflow."
+    }
+  ],
+  "testerProblem": "Use lists and tuples to solve a small QA automation problem. Explain your assumptions and edge cases.",
+  "testerHint": "Start with the smallest correct approach, then add negative cases, edge cases and maintainability checks.",
+  "testerSolution": "Break the problem into small functions, make inputs and outputs clear, add edge cases, and explain time/space complexity when relevant.",
+  "interview": [
+    "How would you explain lists and tuples to a beginner?",
+    "How would you test the code?",
+    "What edge cases would you add?",
+    "What is the time and space complexity?"
+  ],
+  "mistakes": [
+    "Memorizing syntax without understanding the testing goal",
+    "Checking only the happy path",
+    "Hard-coding environment-specific values",
+    "Ignoring failure evidence and cleanup"
+  ],
+  "remember": "For Python in testing, clarity beats cleverness: readable code, predictable inputs, useful failures and testable functions matter most.",
+  "next": "Next, apply this idea in a realistic tester scenario."
+},
+{
+  "id": 131,
+  "title": "Dictionaries and JSON",
+  "subtitle": "Model API payloads and configuration data",
+  "duration": "20 min",
+  "emoji": "🧾",
+  "analogy": "Python is a toolbox for testers. Dictionaries and JSON is one tool; the important skill is choosing the right tool for the testing problem rather than writing code for its own sake.",
+  "simple": "Dictionaries and JSON is a Python concept that helps testers write clearer, safer and more reusable automation code.",
+  "whyTester": [
+    "Write maintainable automation helpers",
+    "Solve QA coding questions",
+    "Read and debug existing test code",
+    "Build confidence before learning larger frameworks"
+  ],
+  "visual": [
+    {
+      "label": "Concept",
+      "value": "Dictionaries",
+      "detail": "core idea"
+    },
+    {
+      "label": "Tester",
+      "value": "Validate",
+      "detail": "expected behavior"
+    },
+    {
+      "label": "Evidence",
+      "value": "Result",
+      "detail": "proof of outcome"
+    },
+    {
+      "label": "Interview",
+      "value": "Explain",
+      "detail": "reasoning + trade-offs"
+    }
+  ],
+  "code": "def validate_order(order):\n    required = [\"id\", \"status\", \"amount\"]\n    return all(key in order for key in required) and order[\"amount\"] > 0\n\nassert validate_order({\"id\": 10, \"status\": \"PAID\", \"amount\": 100}) is True",
+  "codeExplain": [
+    {
+      "line": "def validate_order(order):",
+      "meaning": "Understand this step as part of the dictionaries and json workflow."
+    },
+    {
+      "line": "    required = [\"id\", \"status\", \"amount\"]",
+      "meaning": "Understand this step as part of the dictionaries and json workflow."
+    },
+    {
+      "line": "    return all(key in order for key in required) and order[\"amount\"] > 0",
+      "meaning": "Understand this step as part of the dictionaries and json workflow."
+    },
+    {
+      "line": "assert validate_order({\"id\": 10, \"status\": \"PAID\", \"amount\": 100}) is True",
+      "meaning": "Understand this step as part of the dictionaries and json workflow."
+    }
+  ],
+  "testerProblem": "Use dictionaries and json to solve a small QA automation problem. Explain your assumptions and edge cases.",
+  "testerHint": "Start with the smallest correct approach, then add negative cases, edge cases and maintainability checks.",
+  "testerSolution": "Break the problem into small functions, make inputs and outputs clear, add edge cases, and explain time/space complexity when relevant.",
+  "interview": [
+    "How would you explain dictionaries and json to a beginner?",
+    "How would you test the code?",
+    "What edge cases would you add?",
+    "What is the time and space complexity?"
+  ],
+  "mistakes": [
+    "Memorizing syntax without understanding the testing goal",
+    "Checking only the happy path",
+    "Hard-coding environment-specific values",
+    "Ignoring failure evidence and cleanup"
+  ],
+  "remember": "For Python in testing, clarity beats cleverness: readable code, predictable inputs, useful failures and testable functions matter most.",
+  "next": "Next, apply this idea in a realistic tester scenario."
+},
+{
+  "id": 132,
+  "title": "Sets",
+  "subtitle": "Find unique values and duplicates efficiently",
+  "duration": "20 min",
+  "emoji": "🧩",
+  "analogy": "Python is a toolbox for testers. Sets is one tool; the important skill is choosing the right tool for the testing problem rather than writing code for its own sake.",
+  "simple": "Sets is a Python concept that helps testers write clearer, safer and more reusable automation code.",
+  "whyTester": [
+    "Write maintainable automation helpers",
+    "Solve QA coding questions",
+    "Read and debug existing test code",
+    "Build confidence before learning larger frameworks"
+  ],
+  "visual": [
+    {
+      "label": "Concept",
+      "value": "Sets",
+      "detail": "core idea"
+    },
+    {
+      "label": "Tester",
+      "value": "Validate",
+      "detail": "expected behavior"
+    },
+    {
+      "label": "Evidence",
+      "value": "Result",
+      "detail": "proof of outcome"
+    },
+    {
+      "label": "Interview",
+      "value": "Explain",
+      "detail": "reasoning + trade-offs"
+    }
+  ],
+  "code": "def validate_order(order):\n    required = [\"id\", \"status\", \"amount\"]\n    return all(key in order for key in required) and order[\"amount\"] > 0\n\nassert validate_order({\"id\": 10, \"status\": \"PAID\", \"amount\": 100}) is True",
+  "codeExplain": [
+    {
+      "line": "def validate_order(order):",
+      "meaning": "Understand this step as part of the sets workflow."
+    },
+    {
+      "line": "    required = [\"id\", \"status\", \"amount\"]",
+      "meaning": "Understand this step as part of the sets workflow."
+    },
+    {
+      "line": "    return all(key in order for key in required) and order[\"amount\"] > 0",
+      "meaning": "Understand this step as part of the sets workflow."
+    },
+    {
+      "line": "assert validate_order({\"id\": 10, \"status\": \"PAID\", \"amount\": 100}) is True",
+      "meaning": "Understand this step as part of the sets workflow."
+    }
+  ],
+  "testerProblem": "Use sets to solve a small QA automation problem. Explain your assumptions and edge cases.",
+  "testerHint": "Start with the smallest correct approach, then add negative cases, edge cases and maintainability checks.",
+  "testerSolution": "Break the problem into small functions, make inputs and outputs clear, add edge cases, and explain time/space complexity when relevant.",
+  "interview": [
+    "How would you explain sets to a beginner?",
+    "How would you test the code?",
+    "What edge cases would you add?",
+    "What is the time and space complexity?"
+  ],
+  "mistakes": [
+    "Memorizing syntax without understanding the testing goal",
+    "Checking only the happy path",
+    "Hard-coding environment-specific values",
+    "Ignoring failure evidence and cleanup"
+  ],
+  "remember": "For Python in testing, clarity beats cleverness: readable code, predictable inputs, useful failures and testable functions matter most.",
+  "next": "Next, apply this idea in a realistic tester scenario."
+},
+{
+  "id": 133,
+  "title": "Comprehensions",
+  "subtitle": "Write readable collection transformations",
+  "duration": "20 min",
+  "emoji": "⚡",
+  "analogy": "Python is a toolbox for testers. Comprehensions is one tool; the important skill is choosing the right tool for the testing problem rather than writing code for its own sake.",
+  "simple": "Comprehensions is a Python concept that helps testers write clearer, safer and more reusable automation code.",
+  "whyTester": [
+    "Write maintainable automation helpers",
+    "Solve QA coding questions",
+    "Read and debug existing test code",
+    "Build confidence before learning larger frameworks"
+  ],
+  "visual": [
+    {
+      "label": "Concept",
+      "value": "Comprehensions",
+      "detail": "core idea"
+    },
+    {
+      "label": "Tester",
+      "value": "Validate",
+      "detail": "expected behavior"
+    },
+    {
+      "label": "Evidence",
+      "value": "Result",
+      "detail": "proof of outcome"
+    },
+    {
+      "label": "Interview",
+      "value": "Explain",
+      "detail": "reasoning + trade-offs"
+    }
+  ],
+  "code": "def validate_order(order):\n    required = [\"id\", \"status\", \"amount\"]\n    return all(key in order for key in required) and order[\"amount\"] > 0\n\nassert validate_order({\"id\": 10, \"status\": \"PAID\", \"amount\": 100}) is True",
+  "codeExplain": [
+    {
+      "line": "def validate_order(order):",
+      "meaning": "Understand this step as part of the comprehensions workflow."
+    },
+    {
+      "line": "    required = [\"id\", \"status\", \"amount\"]",
+      "meaning": "Understand this step as part of the comprehensions workflow."
+    },
+    {
+      "line": "    return all(key in order for key in required) and order[\"amount\"] > 0",
+      "meaning": "Understand this step as part of the comprehensions workflow."
+    },
+    {
+      "line": "assert validate_order({\"id\": 10, \"status\": \"PAID\", \"amount\": 100}) is True",
+      "meaning": "Understand this step as part of the comprehensions workflow."
+    }
+  ],
+  "testerProblem": "Use comprehensions to solve a small QA automation problem. Explain your assumptions and edge cases.",
+  "testerHint": "Start with the smallest correct approach, then add negative cases, edge cases and maintainability checks.",
+  "testerSolution": "Break the problem into small functions, make inputs and outputs clear, add edge cases, and explain time/space complexity when relevant.",
+  "interview": [
+    "How would you explain comprehensions to a beginner?",
+    "How would you test the code?",
+    "What edge cases would you add?",
+    "What is the time and space complexity?"
+  ],
+  "mistakes": [
+    "Memorizing syntax without understanding the testing goal",
+    "Checking only the happy path",
+    "Hard-coding environment-specific values",
+    "Ignoring failure evidence and cleanup"
+  ],
+  "remember": "For Python in testing, clarity beats cleverness: readable code, predictable inputs, useful failures and testable functions matter most.",
+  "next": "Next, apply this idea in a realistic tester scenario."
+},
+{
+  "id": 134,
+  "title": "File handling",
+  "subtitle": "Read and write test data and reports safely",
+  "duration": "20 min",
+  "emoji": "📁",
+  "analogy": "Python is a toolbox for testers. File handling is one tool; the important skill is choosing the right tool for the testing problem rather than writing code for its own sake.",
+  "simple": "File handling is a Python concept that helps testers write clearer, safer and more reusable automation code.",
+  "whyTester": [
+    "Write maintainable automation helpers",
+    "Solve QA coding questions",
+    "Read and debug existing test code",
+    "Build confidence before learning larger frameworks"
+  ],
+  "visual": [
+    {
+      "label": "Concept",
+      "value": "File",
+      "detail": "core idea"
+    },
+    {
+      "label": "Tester",
+      "value": "Validate",
+      "detail": "expected behavior"
+    },
+    {
+      "label": "Evidence",
+      "value": "Result",
+      "detail": "proof of outcome"
+    },
+    {
+      "label": "Interview",
+      "value": "Explain",
+      "detail": "reasoning + trade-offs"
+    }
+  ],
+  "code": "def validate_order(order):\n    required = [\"id\", \"status\", \"amount\"]\n    return all(key in order for key in required) and order[\"amount\"] > 0\n\nassert validate_order({\"id\": 10, \"status\": \"PAID\", \"amount\": 100}) is True",
+  "codeExplain": [
+    {
+      "line": "def validate_order(order):",
+      "meaning": "Understand this step as part of the file handling workflow."
+    },
+    {
+      "line": "    required = [\"id\", \"status\", \"amount\"]",
+      "meaning": "Understand this step as part of the file handling workflow."
+    },
+    {
+      "line": "    return all(key in order for key in required) and order[\"amount\"] > 0",
+      "meaning": "Understand this step as part of the file handling workflow."
+    },
+    {
+      "line": "assert validate_order({\"id\": 10, \"status\": \"PAID\", \"amount\": 100}) is True",
+      "meaning": "Understand this step as part of the file handling workflow."
+    }
+  ],
+  "testerProblem": "Use file handling to solve a small QA automation problem. Explain your assumptions and edge cases.",
+  "testerHint": "Start with the smallest correct approach, then add negative cases, edge cases and maintainability checks.",
+  "testerSolution": "Break the problem into small functions, make inputs and outputs clear, add edge cases, and explain time/space complexity when relevant.",
+  "interview": [
+    "How would you explain file handling to a beginner?",
+    "How would you test the code?",
+    "What edge cases would you add?",
+    "What is the time and space complexity?"
+  ],
+  "mistakes": [
+    "Memorizing syntax without understanding the testing goal",
+    "Checking only the happy path",
+    "Hard-coding environment-specific values",
+    "Ignoring failure evidence and cleanup"
+  ],
+  "remember": "For Python in testing, clarity beats cleverness: readable code, predictable inputs, useful failures and testable functions matter most.",
+  "next": "Next, apply this idea in a realistic tester scenario."
+},
+{
+  "id": 135,
+  "title": "CSV testing",
+  "subtitle": "Validate tabular test data with Python",
+  "duration": "20 min",
+  "emoji": "📊",
+  "analogy": "Python is a toolbox for testers. CSV testing is one tool; the important skill is choosing the right tool for the testing problem rather than writing code for its own sake.",
+  "simple": "CSV testing is a Python concept that helps testers write clearer, safer and more reusable automation code.",
+  "whyTester": [
+    "Write maintainable automation helpers",
+    "Solve QA coding questions",
+    "Read and debug existing test code",
+    "Build confidence before learning larger frameworks"
+  ],
+  "visual": [
+    {
+      "label": "Concept",
+      "value": "CSV",
+      "detail": "core idea"
+    },
+    {
+      "label": "Tester",
+      "value": "Validate",
+      "detail": "expected behavior"
+    },
+    {
+      "label": "Evidence",
+      "value": "Result",
+      "detail": "proof of outcome"
+    },
+    {
+      "label": "Interview",
+      "value": "Explain",
+      "detail": "reasoning + trade-offs"
+    }
+  ],
+  "code": "def validate_order(order):\n    required = [\"id\", \"status\", \"amount\"]\n    return all(key in order for key in required) and order[\"amount\"] > 0\n\nassert validate_order({\"id\": 10, \"status\": \"PAID\", \"amount\": 100}) is True",
+  "codeExplain": [
+    {
+      "line": "def validate_order(order):",
+      "meaning": "Understand this step as part of the csv testing workflow."
+    },
+    {
+      "line": "    required = [\"id\", \"status\", \"amount\"]",
+      "meaning": "Understand this step as part of the csv testing workflow."
+    },
+    {
+      "line": "    return all(key in order for key in required) and order[\"amount\"] > 0",
+      "meaning": "Understand this step as part of the csv testing workflow."
+    },
+    {
+      "line": "assert validate_order({\"id\": 10, \"status\": \"PAID\", \"amount\": 100}) is True",
+      "meaning": "Understand this step as part of the csv testing workflow."
+    }
+  ],
+  "testerProblem": "Use csv testing to solve a small QA automation problem. Explain your assumptions and edge cases.",
+  "testerHint": "Start with the smallest correct approach, then add negative cases, edge cases and maintainability checks.",
+  "testerSolution": "Break the problem into small functions, make inputs and outputs clear, add edge cases, and explain time/space complexity when relevant.",
+  "interview": [
+    "How would you explain csv testing to a beginner?",
+    "How would you test the code?",
+    "What edge cases would you add?",
+    "What is the time and space complexity?"
+  ],
+  "mistakes": [
+    "Memorizing syntax without understanding the testing goal",
+    "Checking only the happy path",
+    "Hard-coding environment-specific values",
+    "Ignoring failure evidence and cleanup"
+  ],
+  "remember": "For Python in testing, clarity beats cleverness: readable code, predictable inputs, useful failures and testable functions matter most.",
+  "next": "Next, apply this idea in a realistic tester scenario."
+},
+{
+  "id": 136,
+  "title": "JSON testing",
+  "subtitle": "Read, modify and assert API payloads",
+  "duration": "20 min",
+  "emoji": "🧾",
+  "analogy": "Python is a toolbox for testers. JSON testing is one tool; the important skill is choosing the right tool for the testing problem rather than writing code for its own sake.",
+  "simple": "JSON testing is a Python concept that helps testers write clearer, safer and more reusable automation code.",
+  "whyTester": [
+    "Write maintainable automation helpers",
+    "Solve QA coding questions",
+    "Read and debug existing test code",
+    "Build confidence before learning larger frameworks"
+  ],
+  "visual": [
+    {
+      "label": "Concept",
+      "value": "JSON",
+      "detail": "core idea"
+    },
+    {
+      "label": "Tester",
+      "value": "Validate",
+      "detail": "expected behavior"
+    },
+    {
+      "label": "Evidence",
+      "value": "Result",
+      "detail": "proof of outcome"
+    },
+    {
+      "label": "Interview",
+      "value": "Explain",
+      "detail": "reasoning + trade-offs"
+    }
+  ],
+  "code": "def validate_order(order):\n    required = [\"id\", \"status\", \"amount\"]\n    return all(key in order for key in required) and order[\"amount\"] > 0\n\nassert validate_order({\"id\": 10, \"status\": \"PAID\", \"amount\": 100}) is True",
+  "codeExplain": [
+    {
+      "line": "def validate_order(order):",
+      "meaning": "Understand this step as part of the json testing workflow."
+    },
+    {
+      "line": "    required = [\"id\", \"status\", \"amount\"]",
+      "meaning": "Understand this step as part of the json testing workflow."
+    },
+    {
+      "line": "    return all(key in order for key in required) and order[\"amount\"] > 0",
+      "meaning": "Understand this step as part of the json testing workflow."
+    },
+    {
+      "line": "assert validate_order({\"id\": 10, \"status\": \"PAID\", \"amount\": 100}) is True",
+      "meaning": "Understand this step as part of the json testing workflow."
+    }
+  ],
+  "testerProblem": "Use json testing to solve a small QA automation problem. Explain your assumptions and edge cases.",
+  "testerHint": "Start with the smallest correct approach, then add negative cases, edge cases and maintainability checks.",
+  "testerSolution": "Break the problem into small functions, make inputs and outputs clear, add edge cases, and explain time/space complexity when relevant.",
+  "interview": [
+    "How would you explain json testing to a beginner?",
+    "How would you test the code?",
+    "What edge cases would you add?",
+    "What is the time and space complexity?"
+  ],
+  "mistakes": [
+    "Memorizing syntax without understanding the testing goal",
+    "Checking only the happy path",
+    "Hard-coding environment-specific values",
+    "Ignoring failure evidence and cleanup"
+  ],
+  "remember": "For Python in testing, clarity beats cleverness: readable code, predictable inputs, useful failures and testable functions matter most.",
+  "next": "Next, apply this idea in a realistic tester scenario."
+},
+{
+  "id": 137,
+  "title": "Modules and imports",
+  "subtitle": "Split automation code into maintainable files",
+  "duration": "20 min",
+  "emoji": "🗂️",
+  "analogy": "Python is a toolbox for testers. Modules and imports is one tool; the important skill is choosing the right tool for the testing problem rather than writing code for its own sake.",
+  "simple": "Modules and imports is a Python concept that helps testers write clearer, safer and more reusable automation code.",
+  "whyTester": [
+    "Write maintainable automation helpers",
+    "Solve QA coding questions",
+    "Read and debug existing test code",
+    "Build confidence before learning larger frameworks"
+  ],
+  "visual": [
+    {
+      "label": "Concept",
+      "value": "Modules",
+      "detail": "core idea"
+    },
+    {
+      "label": "Tester",
+      "value": "Validate",
+      "detail": "expected behavior"
+    },
+    {
+      "label": "Evidence",
+      "value": "Result",
+      "detail": "proof of outcome"
+    },
+    {
+      "label": "Interview",
+      "value": "Explain",
+      "detail": "reasoning + trade-offs"
+    }
+  ],
+  "code": "def validate_order(order):\n    required = [\"id\", \"status\", \"amount\"]\n    return all(key in order for key in required) and order[\"amount\"] > 0\n\nassert validate_order({\"id\": 10, \"status\": \"PAID\", \"amount\": 100}) is True",
+  "codeExplain": [
+    {
+      "line": "def validate_order(order):",
+      "meaning": "Understand this step as part of the modules and imports workflow."
+    },
+    {
+      "line": "    required = [\"id\", \"status\", \"amount\"]",
+      "meaning": "Understand this step as part of the modules and imports workflow."
+    },
+    {
+      "line": "    return all(key in order for key in required) and order[\"amount\"] > 0",
+      "meaning": "Understand this step as part of the modules and imports workflow."
+    },
+    {
+      "line": "assert validate_order({\"id\": 10, \"status\": \"PAID\", \"amount\": 100}) is True",
+      "meaning": "Understand this step as part of the modules and imports workflow."
+    }
+  ],
+  "testerProblem": "Use modules and imports to solve a small QA automation problem. Explain your assumptions and edge cases.",
+  "testerHint": "Start with the smallest correct approach, then add negative cases, edge cases and maintainability checks.",
+  "testerSolution": "Break the problem into small functions, make inputs and outputs clear, add edge cases, and explain time/space complexity when relevant.",
+  "interview": [
+    "How would you explain modules and imports to a beginner?",
+    "How would you test the code?",
+    "What edge cases would you add?",
+    "What is the time and space complexity?"
+  ],
+  "mistakes": [
+    "Memorizing syntax without understanding the testing goal",
+    "Checking only the happy path",
+    "Hard-coding environment-specific values",
+    "Ignoring failure evidence and cleanup"
+  ],
+  "remember": "For Python in testing, clarity beats cleverness: readable code, predictable inputs, useful failures and testable functions matter most.",
+  "next": "Next, apply this idea in a realistic tester scenario."
+},
+{
+  "id": 138,
+  "title": "Virtual environments",
+  "subtitle": "Keep project dependencies isolated",
+  "duration": "20 min",
+  "emoji": "📦",
+  "analogy": "Python is a toolbox for testers. Virtual environments is one tool; the important skill is choosing the right tool for the testing problem rather than writing code for its own sake.",
+  "simple": "Virtual environments is a Python concept that helps testers write clearer, safer and more reusable automation code.",
+  "whyTester": [
+    "Write maintainable automation helpers",
+    "Solve QA coding questions",
+    "Read and debug existing test code",
+    "Build confidence before learning larger frameworks"
+  ],
+  "visual": [
+    {
+      "label": "Concept",
+      "value": "Virtual",
+      "detail": "core idea"
+    },
+    {
+      "label": "Tester",
+      "value": "Validate",
+      "detail": "expected behavior"
+    },
+    {
+      "label": "Evidence",
+      "value": "Result",
+      "detail": "proof of outcome"
+    },
+    {
+      "label": "Interview",
+      "value": "Explain",
+      "detail": "reasoning + trade-offs"
+    }
+  ],
+  "code": "def validate_order(order):\n    required = [\"id\", \"status\", \"amount\"]\n    return all(key in order for key in required) and order[\"amount\"] > 0\n\nassert validate_order({\"id\": 10, \"status\": \"PAID\", \"amount\": 100}) is True",
+  "codeExplain": [
+    {
+      "line": "def validate_order(order):",
+      "meaning": "Understand this step as part of the virtual environments workflow."
+    },
+    {
+      "line": "    required = [\"id\", \"status\", \"amount\"]",
+      "meaning": "Understand this step as part of the virtual environments workflow."
+    },
+    {
+      "line": "    return all(key in order for key in required) and order[\"amount\"] > 0",
+      "meaning": "Understand this step as part of the virtual environments workflow."
+    },
+    {
+      "line": "assert validate_order({\"id\": 10, \"status\": \"PAID\", \"amount\": 100}) is True",
+      "meaning": "Understand this step as part of the virtual environments workflow."
+    }
+  ],
+  "testerProblem": "Use virtual environments to solve a small QA automation problem. Explain your assumptions and edge cases.",
+  "testerHint": "Start with the smallest correct approach, then add negative cases, edge cases and maintainability checks.",
+  "testerSolution": "Break the problem into small functions, make inputs and outputs clear, add edge cases, and explain time/space complexity when relevant.",
+  "interview": [
+    "How would you explain virtual environments to a beginner?",
+    "How would you test the code?",
+    "What edge cases would you add?",
+    "What is the time and space complexity?"
+  ],
+  "mistakes": [
+    "Memorizing syntax without understanding the testing goal",
+    "Checking only the happy path",
+    "Hard-coding environment-specific values",
+    "Ignoring failure evidence and cleanup"
+  ],
+  "remember": "For Python in testing, clarity beats cleverness: readable code, predictable inputs, useful failures and testable functions matter most.",
+  "next": "Next, apply this idea in a realistic tester scenario."
+},
+{
+  "id": 139,
+  "title": "pip and requirements",
+  "subtitle": "Make Python test environments reproducible",
+  "duration": "20 min",
+  "emoji": "🧰",
+  "analogy": "Python is a toolbox for testers. pip and requirements is one tool; the important skill is choosing the right tool for the testing problem rather than writing code for its own sake.",
+  "simple": "pip and requirements is a Python concept that helps testers write clearer, safer and more reusable automation code.",
+  "whyTester": [
+    "Write maintainable automation helpers",
+    "Solve QA coding questions",
+    "Read and debug existing test code",
+    "Build confidence before learning larger frameworks"
+  ],
+  "visual": [
+    {
+      "label": "Concept",
+      "value": "pip",
+      "detail": "core idea"
+    },
+    {
+      "label": "Tester",
+      "value": "Validate",
+      "detail": "expected behavior"
+    },
+    {
+      "label": "Evidence",
+      "value": "Result",
+      "detail": "proof of outcome"
+    },
+    {
+      "label": "Interview",
+      "value": "Explain",
+      "detail": "reasoning + trade-offs"
+    }
+  ],
+  "code": "def validate_order(order):\n    required = [\"id\", \"status\", \"amount\"]\n    return all(key in order for key in required) and order[\"amount\"] > 0\n\nassert validate_order({\"id\": 10, \"status\": \"PAID\", \"amount\": 100}) is True",
+  "codeExplain": [
+    {
+      "line": "def validate_order(order):",
+      "meaning": "Understand this step as part of the pip and requirements workflow."
+    },
+    {
+      "line": "    required = [\"id\", \"status\", \"amount\"]",
+      "meaning": "Understand this step as part of the pip and requirements workflow."
+    },
+    {
+      "line": "    return all(key in order for key in required) and order[\"amount\"] > 0",
+      "meaning": "Understand this step as part of the pip and requirements workflow."
+    },
+    {
+      "line": "assert validate_order({\"id\": 10, \"status\": \"PAID\", \"amount\": 100}) is True",
+      "meaning": "Understand this step as part of the pip and requirements workflow."
+    }
+  ],
+  "testerProblem": "Use pip and requirements to solve a small QA automation problem. Explain your assumptions and edge cases.",
+  "testerHint": "Start with the smallest correct approach, then add negative cases, edge cases and maintainability checks.",
+  "testerSolution": "Break the problem into small functions, make inputs and outputs clear, add edge cases, and explain time/space complexity when relevant.",
+  "interview": [
+    "How would you explain pip and requirements to a beginner?",
+    "How would you test the code?",
+    "What edge cases would you add?",
+    "What is the time and space complexity?"
+  ],
+  "mistakes": [
+    "Memorizing syntax without understanding the testing goal",
+    "Checking only the happy path",
+    "Hard-coding environment-specific values",
+    "Ignoring failure evidence and cleanup"
+  ],
+  "remember": "For Python in testing, clarity beats cleverness: readable code, predictable inputs, useful failures and testable functions matter most.",
+  "next": "Next, apply this idea in a realistic tester scenario."
+}
 ];

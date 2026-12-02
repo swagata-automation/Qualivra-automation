@@ -1,6 +1,6 @@
-# Qualivra — QA Automation Academy
+# Qualivra-Automation — QA Automation Academy
 
-Qualivra is a learner-first QA automation curriculum UI designed for a beginner tester who wants to grow into an industry-ready automation engineer.
+Qualivra-Automation is a learner-first QA automation curriculum UI designed for a beginner tester who wants to grow into an industry-ready automation engineer.
 
 ## Screens
 
@@ -13,8 +13,9 @@ Qualivra is a learner-first QA automation curriculum UI designed for a beginner 
 1. Python for Testers
 2. pytest for Testers
 3. API Automation
-4. Web Automation (Playwright)
-5. Automation Framework Engineering
+4. Web Automation (tool-neutral browser automation)
+5. Playwright (dedicated framework track)
+6. Automation Framework Engineering
 
 ## Framework Engineering module
 
@@ -31,11 +32,19 @@ The framework track covers:
 
 ## Java-ready architecture
 
-The curriculum is intentionally language-neutral at the concept level. Python is the first implementation language. Java can later be added as another implementation track with the same concepts mapped to Java + JUnit/Selenium/Playwright.
+The curriculum is intentionally language-neutral at the concept level. Web Automation is intentionally tool-neutral; Playwright has its own dedicated framework track. Python is the first implementation language. Java can later be added as another implementation track with the same concepts mapped to Java + JUnit/Selenium/Playwright.
 
 The learner should therefore understand both:
 
 > **the testing principle** and **the language/framework implementation**.
+
+## Ownership & license
+
+Copyright © 2026 Qualivra-Automation project owner. All rights reserved.
+
+Qualivra-Automation is **proprietary software and original educational content**. Publicly viewing this repository does not grant permission to copy, redistribute, repackage, sell, or reuse the project or its original curriculum/content in another product.
+
+See [`LICENSE`](./LICENSE) and [`COPYRIGHT.md`](./COPYRIGHT.md) for the project terms. Third-party dependencies remain under their respective licenses.
 
 ## Run locally
 
@@ -70,7 +79,7 @@ The tracks use the same lesson model as the existing Python/pytest/API/Web/Frame
 - Mock interview prompts with a structured-answer coach.
 - Assessment Center is a separate screen from Learning Path, Learn Automation, and Lesson Studio.
 
-## Deploying Qualivra
+## Deploying Qualivra-Automation
 
 ### Local
 
@@ -86,7 +95,7 @@ Create an empty GitHub repository, then from this project folder:
 ```bash
 git init
 git add .
-git commit -m "feat: Qualivra QA automation academy"
+git commit -m "feat: Qualivra-Automation QA automation academy"
 git branch -M main
 git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
 git push -u origin main
@@ -98,7 +107,7 @@ Do not commit secrets or API keys. Keep `.env*` files out of the repository unle
 
 1. Sign in to Vercel with GitHub.
 2. Add New -> Project.
-3. Import the Qualivra GitHub repository.
+3. Import the Qualivra-Automation GitHub repository.
 4. Keep Framework Preset as Next.js.
 5. Use the default build command (`next build`) and output settings.
 6. Deploy.

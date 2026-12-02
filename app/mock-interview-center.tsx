@@ -96,7 +96,7 @@ function recommendationForSkill(skill: string) {
     "Systems & Reliability": { label: "Framework architecture + distributed systems", track: "framework" },
     "Testing & Quality": { label: "Testing fundamentals + test design", track: "python" },
   };
-  return map[skill] ?? { label: "Relevant Qualivra lessons", track: "interview" };
+  return map[skill] ?? { label: "Relevant Qualivra-Automation lessons", track: "interview" };
 }
 
 export default function MockInterviewCenter() {
@@ -157,7 +157,8 @@ export default function MockInterviewCenter() {
     return filtered;
   }, [experience, round]);
 
-  const current = questions[index];
+  const current = questions[index] ?? null;
+  const noQuestions = questions.length === 0;
   const progress = questions.length ? Math.round(((index + 1) / questions.length) * 100) : 0;
   const score = scoreFromStats(stats);
   const skillScores = useMemo(() => buildSkillScores(stats, questions), [stats, questions]);
@@ -176,15 +177,14 @@ export default function MockInterviewCenter() {
       setSecondsLeft((value) => {
         if (value <= 1) {
           window.clearInterval(timer);
-          setStarted(false);
-          setCompleted(true);
+          finishSession(stats);
           return 0;
         }
         return value - 1;
       });
     }, 1000);
     return () => window.clearInterval(timer);
-  }, [started, mode]);
+  }, [started, mode, stats]);
 
   function saveHistory(finalStats: SessionStats) {
     const item: HistoryItem = {
@@ -198,12 +198,15 @@ export default function MockInterviewCenter() {
       answered: finalStats.answered,
       score: scoreFromStats(finalStats),
     };
-    const next = [item, ...history].slice(0, 10);
-    setHistory(next);
-    try { localStorage.setItem("qualivra-mock-interview-history", JSON.stringify(next)); } catch { /* local storage can be unavailable */ }
+    setHistory((previous) => {
+      const next = [item, ...previous].slice(0, 10);
+      try { localStorage.setItem("qualivra-mock-interview-history", JSON.stringify(next)); } catch { /* local storage can be unavailable */ }
+      return next;
+    });
   }
 
   function startSession(nextMode: Mode = mode) {
+    if (noQuestions) return;
     setMode(nextMode);
     setStarted(true);
     setCompleted(false);
@@ -297,7 +300,8 @@ export default function MockInterviewCenter() {
               <label>Duration<div className="duration-options">{durations.map((item) => <button type="button" key={item} className={duration === item ? "duration-selected" : "secondary"} onClick={() => setDuration(item)}>{item} min</button>)}</div></label>
             </div>
           </div>
-          <div className="mock-start-actions"><button type="button" className="primary big-button" onClick={() => startSession("practice")}>Practice mode →</button><button type="button" className="secondary big-button" onClick={() => startSession("simulation")}>Simulation mode →</button></div>
+          {noQuestions && <div className="mock-mode-note">No questions are currently available for this experience level and interview round. Choose another round or experience level.</div>}
+          <div className="mock-start-actions"><button type="button" className="primary big-button" onClick={() => startSession("practice")} disabled={noQuestions}>Practice mode →</button><button type="button" className="secondary big-button" onClick={() => startSession("simulation")} disabled={noQuestions}>Simulation mode →</button></div>
           <div className="mock-mode-note"><b>Practice:</b> reveal the answer coach whenever you need it. <b>Simulation:</b> answer first, then reveal the coach. The timer runs only in simulation mode.</div>
         </div>
       ) : completed ? (

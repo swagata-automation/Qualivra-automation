@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Qualivra — Learn Testing from Zero",
+  title: "Qualivra-Automation — Learn Testing from Zero",
   description: "A beginner-friendly interactive path to learning software testing and QA automation.",
 };
 
